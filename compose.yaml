@@ -1,0 +1,6 @@
+services:
+  web:
+    image: ghcr.io/sariel67/obi-ndi-2026:latest
+    pull_policy: always
+    ports:
+      - "8080:80"
