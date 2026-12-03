@@ -1,10 +1,3 @@
-FROM alpine:3.23
-
-RUN apk add --no-cache lighttpd
+FROM obi-ndi-2026-web:latest
 
 COPY Projet/ /var/www/localhost/htdocs/
-
-EXPOSE 80
-
-CMD ["lighttpd", "-D", "-f", "/etc/lighttpd/lighttpd.conf"]
-

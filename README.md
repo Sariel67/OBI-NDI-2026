@@ -18,3 +18,9 @@ Pour limiter la taille de l’image Docker, optimisez les médias avant de les a
 - **Sprites transparents** : utilisez WebP avec transparence ou un PNG optimisé. Pour le pixel art, préférez PNG afin d’éviter le flou.
 - **Animations en sprites** : recadrez les marges transparentes et supprimez les images inutilisées. Une spritesheet réduit les requêtes, mais pas forcément le poids total. Pour les animations longues ou volumineuses, envisagez une vidéo ou un WebP animé.
 - N’incluez que les médias optimisés réellement utilisés par le site. Pour une grande collection, hébergez les fichiers séparément plutôt que dans l’image Docker.
+
+## Construire hors ligne
+
+La commande `docker compose up --build` construit l’image sans télécharger d’image ni donner accès au réseau aux étapes de build. Le conteneur est également isolé du réseau externe ; le site reste accessible sur `http://localhost:8080`. Compose utilise `Docker/Dockerfile`, qui dépend de l’image locale `obi-ndi-2026-web:latest`. Cette image doit déjà être disponible sur chaque machine ; pour la transférer hors ligne, exportez-la avec `docker save -o lighttpd-base.tar obi-ndi-2026-web:latest`, puis chargez-la avec `docker load -i lighttpd-base.tar`.
+
+Le workflow de publication GHCR utilise `Docker/Dockerfile.publish` et nécessite Internet. Il est séparé du build hors ligne utilisé pour les essais.
