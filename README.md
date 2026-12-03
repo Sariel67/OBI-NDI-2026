@@ -7,3 +7,14 @@ Dépôt de l’équipe OBI-1 pour la Nuit de l’Info 2026.
 Quand l’image est prête, lancez manuellement le workflow **Publish Docker image** depuis l’onglet **Actions** du dépôt GitHub. Il publie l’image sur GHCR avec les tags `latest` et le SHA du commit.
 
 Après la première publication, rendez le package public depuis ses paramètres GitHub si vous souhaitez que tout le monde puisse le télécharger. L’image sera disponible à l’adresse `ghcr.io/sariel67/obi-ndi-2026`.
+
+## Optimiser les médias
+
+Pour limiter la taille de l’image Docker, optimisez les médias avant de les ajouter dans `Projet/` :
+
+- **Audio** : utilisez Opus (environ 24–40 kbit/s mono pour la voix, 96–128 kbit/s stéréo pour la musique). Préférez MP3 si une compatibilité maximale avec les navigateurs est nécessaire. N’ajoutez pas les fichiers WAV originaux.
+- **Photos et arrière-plans** : privilégiez AVIF ou WebP.
+- **Logos et icônes** : utilisez SVG pour les illustrations vectorielles.
+- **Sprites transparents** : utilisez WebP avec transparence ou un PNG optimisé. Pour le pixel art, préférez PNG afin d’éviter le flou.
+- **Animations en sprites** : recadrez les marges transparentes et supprimez les images inutilisées. Une spritesheet réduit les requêtes, mais pas forcément le poids total. Pour les animations longues ou volumineuses, envisagez une vidéo ou un WebP animé.
+- N’incluez que les médias optimisés réellement utilisés par le site. Pour une grande collection, hébergez les fichiers séparément plutôt que dans l’image Docker.
