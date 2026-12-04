@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr" data-root="../">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlocTux · 2011, l'année des blocs</title>
+<link rel="stylesheet" href="../css/common.css">
+<link rel="stylesheet" href="../css/pages/2011-minecraft.css">
+<script src="../js/common/timeline.js"></script>
+<script src="../js/common/transitions.js"></script>
+<script src="../js/common/music.js"></script>
+<script src="../js/common/guide.js" defer></script>
+<script src="../js/pages/2011-minecraft.js" defer></script>
+</head>
+<body data-page="2011-minecraft">
+
+<canvas id="game" aria-label="Monde de blocs : Tux peut creuser et construire"></canvas>
+
+<!-- cartel du musée -->
+<aside class="mc-cartel" id="cartel">
+  <button class="mc-cartel-toggle" id="cartelToggle" aria-expanded="true">—</button>
+  <div class="mc-cartel-body">
+    <div class="mc-date">18 novembre 2011</div>
+    <h1>Minecraft 1.0</h1>
+    <p>Un jeu sans scénario : un monde fait de blocs, qu'on casse et qu'on repose pour construire tout ce qu'on imagine. C'est devenu le jeu vidéo le plus vendu de l'histoire.</p>
+    <p class="mc-small">Ici, c'est <b>BlocTux</b>, notre hommage : même idée, version banquise.</p>
+  </div>
+</aside>
+
+<!-- objectif -->
+<div class="mc-goal" id="goal">
+  <span class="mc-goal-icon"></span>
+  <span id="goalText">Creuse jusqu'à la carte électronique cachée tout au fond</span>
+  <span class="mc-compass" id="compass">↓</span>
+  <button class="mc-skip" id="skip" title="Passer directement à la suite">Passer ▶</button>
+</div>
+
+<!-- « le saviez-vous ? » -->
+<div class="mc-facts" id="facts" aria-live="polite"></div>
+
+<!-- barre d'objets -->
+<div class="mc-hotbar" id="hotbar"></div>
+
+<div class="hint mc-hint" aria-hidden="true">
+  <kbd>Q</kbd><kbd>D</kbd> bouger · <kbd>Espace</kbd> sauter ·
+  <b>clic gauche</b> (maintenu) creuser · <b>clic droit</b> poser · <kbd>1</kbd>…<kbd>6</kbd> choisir
+</div>
+
+<div class="mc-say" id="say" hidden></div>
+</body>
+</html>

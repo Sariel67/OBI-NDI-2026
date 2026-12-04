@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr" data-root="../">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bitcoin.pdf — Satoshi Nakamoto, 2008</title>
+<link rel="stylesheet" href="../css/common.css">
+<link rel="stylesheet" href="../css/pages/2009-bitcoin.css">
+<script src="../js/common/timeline.js"></script>
+<script src="../js/common/transitions.js"></script>
+<script src="../js/common/music.js"></script>
+<script src="../js/common/guide.js" defer></script>
+<script src="../js/common/tux-platformer.js" defer></script>
+<script src="../js/pages/2009-bitcoin.js" defer></script>
+</head>
+<body data-page="2009-bitcoin">
+<div class="viewer">
+  <div class="titlebar"><span>📄 bitcoin.pdf — Lecteur PDF</span><span class="btns"><span>_</span><span>□</span><span>×</span></span></div>
+  <div class="toolbar">
+    <a class="tb" href="2007-iphone.html" data-transition="iris">◀ Retour au TuxDroid</a>
+    <span class="sep"></span>
+    <a class="tb orange" href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">Lire le PDF original (bitcoin.org)</a>
+    <a class="tb" href="#mine">⛏ Miner un bloc</a>
+    <span class="zoom">Page 1 / 1 · 100 %</span>
+  </div>
+
+  <div class="layout">
+    <nav class="side">
+      <h4>Signets</h4>
+      <a href="#resume">Résumé</a>
+      <a href="#s1">1. Introduction</a>
+      <a href="#s2">2. Transactions</a>
+      <a href="#s3">3. Serveur d'horodatage</a>
+      <a href="#s4">4. Preuve de travail</a>
+      <a href="#s5">5. Réseau</a>
+      <a href="#s6">6. Incitation</a>
+      <a href="#s7">7. Récupérer de l'espace</a>
+      <a href="#s8">8. Vérification simplifiée</a>
+      <a href="#s9">9. Combiner et diviser</a>
+      <a href="#s10">10. Confidentialité</a>
+      <a href="#s11">11. Calculs</a>
+      <a href="#s12">12. Conclusion</a>
+      <a href="#histoire">📅 2008 → 2009</a>
+      <a href="#mine">⛏ Démo de minage</a>
+      <div class="thumb">9 pages · 12 sections<br>31 octobre 2008</div>
+    </nav>
+
+    <div class="pages">
+      <article class="paper">
+        <h1>Bitcoin : un système de monnaie électronique pair-à-pair</h1>
+        <p class="author"><i>Satoshi Nakamoto</i></p>
+        <p class="meta">31 octobre 2008 · www.bitcoin.org</p>
+
+        <div class="note">
+          Cette page est un <b>résumé en français, écrit avec nos mots</b>, des 12 sections du white paper.
+          Le texte original (9 pages, en anglais) est sur
+          <a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">bitcoin.org/bitcoin.pdf</a>.
+          Pourquoi il est là : le même mois que le premier téléphone Android (2008), un inconnu publiait ces 9 pages.
+        </div>
+
+        <h2 id="resume">Résumé</h2>
+        <p class="abstract">L'idée : envoyer de l'argent en ligne directement d'une personne à une autre, sans banque au milieu. Les signatures numériques règlent une partie du problème, mais il reste à empêcher qu'on dépense deux fois la même pièce. La réponse proposée : un réseau pair-à-pair qui range toutes les transactions dans une chaîne de blocs scellés par du calcul, impossible à réécrire sans refaire tout ce calcul.</p>
+
+        <h2 id="s1">1. Introduction</h2>
+        <p>Le commerce en ligne dépend des banques comme tiers de confiance. Elles doivent arbitrer les litiges, donc aucun paiement n'est vraiment définitif, ce qui coûte cher et rend les petits paiements peu rentables. Ce qu'il faudrait : un paiement fondé sur une preuve mathématique plutôt que sur la confiance.</p>
+
+        <h2 id="s2">2. Transactions</h2>
+        <p>Une pièce est une suite de signatures : chaque propriétaire signe le passage au suivant. Le destinataire peut vérifier toute la chaîne de propriété, mais pas savoir si la pièce n'a pas déjà été dépensée ailleurs. Il faut donc que toutes les transactions soient publiques et que tout le monde s'accorde sur leur ordre.</p>
+
+        <h2 id="s3">3. Serveur d'horodatage</h2>
+        <p>On regroupe des transactions dans un bloc, on calcule son empreinte (hash) et on la publie. Chaque bloc contient l'empreinte du précédent : on obtient une chaîne où chaque maillon renforce ceux d'avant.</p>
+        <div class="figure"><div class="blk">Bloc 1<br>hash ←</div><span class="arrow">→</span><div class="blk">Bloc 2<br>hash préc. + tx</div><span class="arrow">→</span><div class="blk">Bloc 3<br>hash préc. + tx</div></div>
+
+        <h2 id="s4">4. Preuve de travail</h2>
+        <p>Pour sceller un bloc, il faut trouver un nombre (le « nonce ») qui donne une empreinte commençant par un certain nombre de zéros. C'est long à trouver, mais instantané à vérifier. Modifier un ancien bloc obligerait à refaire ce travail pour lui et pour tous les suivants. La chaîne la plus longue représente le plus de calcul, donc la majorité honnête. La difficulté s'ajuste pour garder un rythme régulier de blocs.</p>
+
+        <h2 id="s5">5. Réseau</h2>
+        <p>Les nœuds diffusent les nouvelles transactions, cherchent la preuve de travail d'un bloc, puis le diffusent. Les autres l'acceptent s'il est valide et construisent par-dessus. En cas d'égalité entre deux versions, on garde les deux jusqu'à ce que l'une devienne plus longue.</p>
+
+        <h2 id="s6">6. Incitation</h2>
+        <p>Celui qui trouve un bloc reçoit de nouvelles pièces : c'est ainsi que la monnaie est créée, sans autorité centrale. Plus tard, les frais de transaction prennent le relais. Un tricheur très puissant gagnerait plus à jouer honnêtement qu'à saboter le système dont dépend sa propre richesse.</p>
+
+        <h2 id="s7">7. Récupérer de l'espace disque</h2>
+        <p>Les transactions d'un bloc sont organisées en arbre d'empreintes (arbre de Merkle). Une fois enfouies sous assez de blocs, les anciennes transactions peuvent être élaguées en ne gardant que la racine de l'arbre : les en-têtes de blocs restent tout petits.</p>
+
+        <h2 id="s8">8. Vérification de paiement simplifiée</h2>
+        <p>Pas besoin d'être un nœud complet pour vérifier un paiement : il suffit de garder les en-têtes de la chaîne la plus longue et la branche de l'arbre qui relie sa transaction au bloc. C'est fiable tant que le réseau reste majoritairement honnête.</p>
+
+        <h2 id="s9">9. Combiner et diviser la valeur</h2>
+        <p>Une transaction peut avoir plusieurs entrées (pour rassembler de petites sommes) et en général deux sorties : le paiement et la monnaie rendue à l'émetteur.</p>
+
+        <h2 id="s10">10. Confidentialité</h2>
+        <p>Tout est public, mais les clés ne sont pas liées à des identités. On voit qu'une somme passe d'une clé à une autre, sans savoir qui est derrière, un peu comme une bourse qui affiche les échanges sans nommer les acheteurs. Conseil : utiliser une nouvelle paire de clés pour chaque transaction.</p>
+
+        <h2 id="s11">11. Calculs</h2>
+        <p>L'auteur calcule la probabilité qu'un attaquant minoritaire rattrape la chaîne honnête. Elle diminue de façon exponentielle avec le nombre de blocs ajoutés après une transaction : attendre quelques confirmations suffit à rendre l'attaque très improbable.</p>
+
+        <h2 id="s12">12. Conclusion</h2>
+        <p>Un système de paiement électronique sans tiers de confiance, avec un réseau simple et robuste, où les nœuds peuvent partir et revenir librement, et où les règles sont appliquées par le vote de la puissance de calcul.</p>
+
+        <h2 id="histoire">📅 De 2008 à 2009</h2>
+        <ul class="timeline">
+          <li><b>31 octobre 2008</b>Le white paper « Bitcoin: A Peer-to-Peer Electronic Cash System » est annoncé sous le pseudonyme Satoshi Nakamoto sur la liste de diffusion des cryptographes (cryptography@metzdowd.com), avec le lien www.bitcoin.org/bitcoin.pdf.</li>
+          <li><b>3 janvier 2009</b>Premier bloc de la chaîne, le « bloc genèse », avec une récompense de 50 BTC. Il contient un titre du journal The Times :<br><span class="headline">« Chancellor on brink of second bailout for banks »</span></li>
+          <li><b>9 et 12 janvier 2009</b>Sortie du logiciel Bitcoin 0.1, puis première transaction : 10 BTC envoyés par Satoshi à Hal Finney.</li>
+        </ul>
+      </article>
+
+      <article class="paper" id="mine">
+        <h2 style="margin-top:0">⛏ Démo : Tux mine un bloc (section 4)</h2>
+        <div class="miner">
+          <label for="data">Contenu du bloc</label>
+          <input id="data" type="text" value="Tux envoie 1 hareng à Gnou · 2008">
+          <div class="row">
+            <label for="diff">Difficulté :</label>
+            <select id="diff">
+              <option value="3">3 zéros (facile)</option>
+              <option value="4" selected>4 zéros</option>
+              <option value="5">5 zéros (long !)</option>
+            </select>
+            <button class="tb orange" id="go">Miner</button>
+            <button class="tb" id="stop">Stop</button>
+            <div class="tux-miner" id="tuxm"></div>
+          </div>
+          <div class="hash" id="hash">Le hash du bloc s'affichera ici.</div>
+          <div class="stats" id="stats">Nonce : — · Essais : — · Vitesse : —</div>
+        </div>
+
+        <h2>🔗 Démo : modifier un bloc casse la chaîne (section 3)</h2>
+        <p style="font: 13px Tahoma, sans-serif">Chaque bloc garde l'empreinte du précédent. Modifie le texte d'un bloc : lui et tous les suivants deviennent invalides.</p>
+        <div class="chain" id="chain"></div>
+
+        <div class="next-room">
+          <p>Des blocs, encore des blocs… Deux ans plus tard, d'autres blocs vont conquérir la planète.</p>
+          <a class="tb orange" href="2011-minecraft.html" data-transition="pixel">▶ 2011 : construire avec des blocs</a>
+        </div>
+      </article>
+    </div>
+  </div>
+  <div class="statusbar"><span>Terminé</span><span>Résumé en français, texte original sur bitcoin.org · page 3</span></div>
+</div>
+
+<div id="tux" aria-hidden="true"><div class="shadow"></div><div class="sprite"></div></div>
+<div class="hint" aria-hidden="true">
+  <kbd data-k="left">Q</kbd><kbd data-k="right">D</kbd> bouger ·
+  <kbd data-k="jump">Espace</kbd> sauter (×2) ·
+  <kbd data-k="down">S</kbd> descendre ·
+  <kbd data-k="act">E</kbd> miner (sur la démo) · ▲▼ ascenseur à droite
+</div>
+</body>
+</html>

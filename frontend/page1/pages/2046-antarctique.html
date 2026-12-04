@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr" data-root="../">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réveil · 2046 (fiction)</title>
+<link rel="stylesheet" href="../css/common.css">
+<link rel="stylesheet" href="../css/pages/2046-antarctique.css">
+<script src="../js/common/timeline.js"></script>
+<script src="../js/common/transitions.js"></script>
+<script src="../js/common/music.js"></script>
+<script src="../js/common/guide.js" defer></script>
+<script src="../js/pages/2046-antarctique.js" defer></script>
+</head>
+<body data-page="2046-antarctique" data-guide-corner>
+<div class="fiction-banner">🔮 Fiction · scénario imaginé</div>
+
+<div class="desert" id="desert">
+  <div class="sun"></div>
+  <div class="dune d1"></div><div class="dune d2"></div><div class="dune d3"></div>
+  <div class="tux-wake" id="tuxWake"><span class="tux-sprite idle"></span><b class="zzz" id="zzz">z z z</b></div>
+  <p class="narr" id="narr"></p>
+  <div class="phone" id="phone" hidden>
+    <div class="ph-top">📶 Aucun réseau · 🔋 3 %</div>
+    <div class="ph-temp">🌡️ 31 °C</div>
+    <button id="locate">📍 Activer la localisation</button>
+  </div>
+</div>
+
+<div class="globe-wrap" id="globeWrap" hidden>
+  <div class="globe" id="globe"><div class="pin" id="pin">📍</div></div>
+  <div class="coords" id="coords"></div>
+</div>
+
+<section class="outro" id="outro" hidden>
+  <h1>Tu étais en <span>Antarctique</span>.</h1>
+  <p class="lead">Depuis le début. Ce « désert », c'était le continent blanc… sans sa glace.</p>
+  <div class="cartel">
+    <h3>⚠️ Ce qui est fiction, et ce qui ne l'est pas</h3>
+    <p>La fusion d'Anthropic et d'OpenAI, les présidents symboliques, la panne mondiale des IA : <b>tout ça est inventé</b> pour cette Nuit de l'Info.</p>
+    <p>Mais le réchauffement climatique, lui, <b>est bien réel</b> : les calottes de l'Antarctique et du Groenland perdent des centaines de milliards de tonnes de glace par an, et les datacenters consomment déjà une part croissante de l'électricité et de l'eau de la planète.</p>
+    <p>Le numérique a changé le monde en 20 ans. Les 20 prochaines années, c'est <b>nous</b> qui les écrivons.</p>
+  </div>
+  <div class="credits">
+    <span class="tux-sprite cheer"></span>
+    <div>
+      <b>Merci d'avoir visité le musée !</b><br>
+      Le Musée de Tux · Nuit de l'Info 2026<br>
+      <small>Guide : Tux, mascotte de Linux (Larry Ewing, 1996)</small>
+    </div>
+  </div>
+  <button class="next-btn" id="restart">↺ Recommencer (2006)</button>
+</section>
+</body>
+</html>

@@ -1,0 +1,166 @@
+[hidden] { display: none !important; }
+/* =====================================================================
+   Styles communs à toutes les salles du musée :
+   sprite de Tux, guide, bulles, transitions, bandeau fiction.
+   ===================================================================== */
+
+/* ---------- planche de sprites de Tux (6 colonnes × 5 lignes) ---------- */
+.tux-sprite {
+  display: block; width: 100%; height: 100%;
+  background: url("../assets/img/tux-sprite.png") no-repeat 0 0 / 600% 500%;
+  image-rendering: pixelated;
+}
+.tux-sprite.idle { animation: tux-idle 1.4s steps(1) infinite; }
+@keyframes tux-idle {
+  0% { background-position: 0 0; } 21% { background-position: 20% 0; } 33% { background-position: 40% 0; }
+  39% { background-position: 60% 0; } 51% { background-position: 80% 0; } 68% { background-position: 100% 0; }
+}
+.tux-sprite.walk { animation: tux-walk .6s steps(1) infinite; }
+@keyframes tux-walk {
+  0% { background-position: 0 25%; } 16.6% { background-position: 20% 25%; } 33.3% { background-position: 40% 25%; }
+  50% { background-position: 60% 25%; } 66.6% { background-position: 80% 25%; } 83.3% { background-position: 100% 25%; }
+}
+.tux-sprite.walk-left { animation: tux-walk-left .6s steps(1) infinite; }
+@keyframes tux-walk-left {
+  0% { background-position: 0 50%; } 16.6% { background-position: 20% 50%; } 33.3% { background-position: 40% 50%; }
+  50% { background-position: 60% 50%; } 66.6% { background-position: 80% 50%; } 83.3% { background-position: 100% 50%; }
+}
+.tux-sprite.cheer { animation: tux-cheer .5s steps(1) infinite; }
+@keyframes tux-cheer { 0% { background-position: 80% 75%; } 50% { background-position: 100% 75%; } }
+
+/* ---------- transitions ---------- */
+html.tr-enter::after {
+  content: ""; position: fixed; inset: 0; z-index: 2147483000; background: var(--tr-color, #000);
+}
+.tr-overlay { position: fixed; inset: 0; z-index: 2147483000; pointer-events: all; }
+
+/* ---------- pastille de l'année ---------- */
+.guide-pill {
+  position: fixed; top: 10px; right: 10px; z-index: 9000;
+  display: flex; align-items: center; gap: 8px; padding: 4px 6px 4px 10px;
+  border: 1px solid rgba(255,255,255,.35); border-radius: 999px; cursor: pointer;
+  background: rgba(10,14,22,.78); color: #fff; backdrop-filter: blur(6px);
+  font: 600 12px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  box-shadow: 0 4px 14px rgba(0,0,0,.35); transition: transform .15s;
+}
+.guide-pill:hover { transform: translateY(-1px); }
+.guide-pill-year { font-size: 15px; font-weight: 800; color: #ffcf3f; }
+.guide-pill.fiction .guide-pill-year { color: #d59bff; }
+.guide-pill-tux { width: 24px; height: 24px; background: url("../assets/img/tux-sprite.png") no-repeat 0 0 / 600% 500%; image-rendering: pixelated; }
+@media (max-width: 560px) { .guide-pill-title { display: none; } }
+
+/* ---------- Tux cliquable ---------- */
+.guide-clickable { pointer-events: auto !important; cursor: help; }
+.guide-corner {
+  position: fixed; right: 14px; bottom: 14px; z-index: 9000; width: 72px; height: 72px; padding: 0;
+  border: 0; background: none; cursor: help; filter: drop-shadow(0 4px 6px rgba(0,0,0,.45));
+  transition: transform .15s;
+}
+.guide-corner:hover { transform: translateY(-4px) scale(1.05); }
+.guide-corner::after {
+  content: "?"; position: absolute; top: -2px; right: -2px; width: 20px; height: 20px; border-radius: 50%;
+  background: #ffcf3f; color: #000; font: 800 13px/20px system-ui, sans-serif; text-align: center;
+  animation: guide-pulse 1.6s ease-in-out infinite;
+}
+@keyframes guide-pulse { 50% { transform: scale(1.2); } }
+
+/* ---------- bulle ---------- */
+.guide-bubble {
+  position: fixed; z-index: 9500; max-width: min(340px, 86vw); padding: 9px 12px;
+  background: #fff; color: #111; border: 2px solid #111; border-radius: 12px;
+  font: 600 14px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  box-shadow: 4px 4px 0 rgba(0,0,0,.35); pointer-events: none;
+  animation: guide-pop .25s cubic-bezier(.2,1.6,.4,1);
+}
+.guide-bubble.clickable { pointer-events: auto; cursor: pointer; }
+.guide-bubble.clickable::after { content: " ▸"; color: #c77d00; }
+@keyframes guide-pop { from { transform: scale(.6); opacity: 0; } }
+
+/* ---------- fenêtre du guide ---------- */
+.guide-panel {
+  position: fixed; inset: 0; z-index: 9800; display: grid; place-items: center; padding: 16px;
+  background: rgba(0,0,0,.55); backdrop-filter: blur(3px);
+  opacity: 0; pointer-events: none; transition: opacity .2s;
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.guide-panel.open { opacity: 1; pointer-events: auto; }
+.guide-card {
+  position: relative; width: min(560px, 100%); max-height: calc(100vh - 32px); overflow: auto;
+  background: #fbfaf6; color: #1b1b1b; border: 3px solid #111; border-radius: 16px; padding: 18px 20px 16px;
+  box-shadow: 8px 8px 0 #ffcf3f, 0 20px 60px rgba(0,0,0,.5);
+  transform: translateY(14px) scale(.96); transition: transform .25s cubic-bezier(.2,1.3,.4,1);
+}
+.guide-panel.open .guide-card { transform: none; }
+.guide-close { position: absolute; top: 8px; right: 10px; border: 0; background: none; font-size: 26px; line-height: 1; cursor: pointer; color: #555; }
+.guide-head { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+.guide-portrait { width: 76px; height: 76px; flex-shrink: 0; border-radius: 14px; background: radial-gradient(circle at 50% 35%, #e9f6ff, #9fd1f2); border: 2px solid #111; overflow: hidden; }
+.guide-year { font-weight: 800; font-size: 28px; line-height: 1; color: #c77d00; }
+.guide-fiction { display: inline-block; vertical-align: middle; font-size: 11px; letter-spacing: 1px; padding: 3px 6px; border-radius: 4px; background: #7a2bd1; color: #fff; }
+.guide-title { margin: 4px 0 0; font-size: 21px; }
+.guide-text { margin: 6px 0 10px; min-height: 4.5em; cursor: pointer; }
+.guide-todo { padding: 9px 12px; border-radius: 10px; background: #fff3c4; border: 1px solid #e6c65a; font-size: 14px; }
+.guide-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.guide-btn {
+  flex: 1 1 auto; padding: 9px 12px; border: 2px solid #111; border-radius: 10px; background: #fff; color: #111;
+  font: 700 14px system-ui, sans-serif; cursor: pointer; box-shadow: 3px 3px 0 #111; transition: transform .1s, box-shadow .1s;
+}
+.guide-btn:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #111; }
+.guide-btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #111; }
+.guide-btn:disabled { opacity: .35; cursor: default; }
+.guide-btn.primary { background: #ffcf3f; }
+.guide-map { list-style: none; margin: 4px 0 0; padding: 0 0 0 14px; border-left: 3px solid #ffcf3f; }
+.guide-map li { margin: 0 0 4px; }
+.guide-map button {
+  width: 100%; display: flex; align-items: baseline; gap: 10px; text-align: left; padding: 5px 8px; border: 0; border-radius: 8px;
+  background: none; font: 14px system-ui, sans-serif; color: #222; cursor: pointer;
+}
+.guide-map button:hover { background: #fff3c4; }
+.guide-map button b { width: 42px; color: #c77d00; }
+.guide-map button.fiction b { color: #7a2bd1; }
+.guide-map button.here { background: #111; color: #fff; }
+.guide-map button i { margin-left: auto; font-size: 11px; color: #ffcf3f; }
+.guide-map-sep { margin: 10px 0 6px -14px !important; padding-left: 14px; font: 700 12px system-ui, sans-serif; color: #7a2bd1; text-transform: uppercase; letter-spacing: 1px; }
+
+/* ---------- bandeau des salles fictives ---------- */
+.fiction-banner {
+  position: fixed; left: 50%; top: 10px; transform: translateX(-50%); z-index: 8900;
+  padding: 4px 12px; border-radius: 999px; background: rgba(122,43,209,.9); color: #fff;
+  font: 700 11px/1.4 system-ui, sans-serif; letter-spacing: 1.5px; text-transform: uppercase; pointer-events: none;
+}
+
+/* ---------- carte de musée (cartel) ---------- */
+.cartel {
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1b1b1b;
+  background: #fbfaf6; border: 2px solid #111; border-radius: 12px; padding: 12px 14px; box-shadow: 5px 5px 0 rgba(0,0,0,.3);
+}
+.cartel h3 { margin: 0 0 4px; font-size: 16px; }
+.cartel .date { font-weight: 800; color: #c77d00; }
+
+.next-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border: 2px solid #111; border-radius: 12px;
+  background: #ffcf3f; color: #111; font: 800 16px system-ui, sans-serif; cursor: pointer; text-decoration: none;
+  box-shadow: 4px 4px 0 #111; transition: transform .1s, box-shadow .1s;
+}
+.next-btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #111; }
+.next-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #111; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tux-sprite.idle, .tux-sprite.walk, .tux-sprite.walk-left, .tux-sprite.cheer, .guide-corner::after { animation: none; }
+}
+
+/* ---------- Tux jouable (moteur tux-platformer.js) : styles par défaut ---------- */
+:where(.tuxp) { position: absolute; top: 0; left: 0; z-index: 50; pointer-events: none; will-change: transform; }
+:where(.tuxp) .shadow { position: absolute; left: 24%; right: 24%; bottom: 7%; height: 10%; background: radial-gradient(ellipse, rgba(0,0,0,.45), transparent 70%); }
+:where(.tuxp) .sprite { position: absolute; inset: 0; image-rendering: pixelated; background: url("../assets/img/tux-sprite.png") no-repeat 0 0 / 600% 500%; }
+:where(.w) { display: inline-block; transition: transform .25s cubic-bezier(.2,1.6,.4,1), color .25s; }
+:where(.w.kicked) { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); color: var(--kick-color, #f7931a); transition: transform .3s ease-out, color .1s; }
+:where(.bump) { animation: tp-bump .28s ease-out; }
+@keyframes tp-bump { 40% { transform: translateY(-7px); } }
+:where(.squish) { animation: tp-squish .3s ease-out; }
+@keyframes tp-squish { 35% { transform: translateY(3px) scaleY(.97); } 70% { transform: translateY(-1px); } }
+:where(.particle) { position: absolute; z-index: 60; pointer-events: none; color: var(--kick-color, #f7931a); font: bold 14px system-ui, sans-serif; text-shadow: 0 0 3px #fff; animation: tp-rise .8s ease-out forwards; }
+:where(.bubble) { position: absolute; z-index: 61; pointer-events: none; background: #fff; border: 2px solid #111; border-radius: 8px; color: #111; font: bold 12px system-ui, sans-serif; padding: 3px 7px; white-space: nowrap; animation: tp-rise 1.4s ease-out forwards; --px: 0px; }
+@keyframes tp-rise { to { transform: translate(var(--px), -36px) scale(.6); opacity: 0; } }
+:where(.hint) { position: fixed; left: 10px; bottom: 10px; z-index: 70; background: rgba(255,255,255,.94); color: #111; border: 2px solid #111; border-radius: 8px; padding: 5px 9px; font: 12px/1.8 system-ui, sans-serif; box-shadow: 3px 3px 0 rgba(0,0,0,.3); }
+:where(.hint) kbd { display: inline-block; min-width: 18px; text-align: center; border: 1px solid #555; border-bottom-width: 3px; border-radius: 4px; background: #fff; font: bold 11px monospace; padding: 0 4px; }
+:where(.hint) kbd.on { background: #ffcf3f; }

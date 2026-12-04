@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr" data-root="../">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5G · 2019</title>
+<link rel="stylesheet" href="../css/common.css">
+<link rel="stylesheet" href="../css/pages/2019-5g.css">
+<script src="../js/common/timeline.js"></script>
+<script src="../js/common/transitions.js"></script>
+<script src="../js/common/music.js"></script>
+<script src="../js/common/guide.js" defer></script>
+<script src="../js/pages/2019-5g.js" defer></script>
+</head>
+<body data-page="2019-5g">
+
+<div class="net" id="net"><span class="bars"><i></i><i></i><i></i><i></i></span><b id="netType">4G</b></div>
+
+<main class="speed">
+  <div class="gauge">
+    <svg viewBox="0 0 300 200" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".6" stop-color="#a855f7"/><stop offset="1" stop-color="#f43f5e"/></linearGradient></defs>
+      <path d="M30 170 A120 120 0 0 1 270 170" class="track"/>
+      <path d="M30 170 A120 120 0 0 1 270 170" class="fill" id="arc"/>
+      <g id="needle"><line x1="150" y1="170" x2="150" y2="62"/><circle cx="150" cy="170" r="9"/></g>
+    </svg>
+    <div class="value"><b id="value">0</b><span id="unit">Mb/s</span></div>
+    <button class="go" id="go">GO</button>
+  </div>
+
+  <div class="dl" id="dl"><span id="dlName">annee_2020.zip · 4,2 Go</span><div class="dl-bar"><i id="dlBar"></i></div></div>
+
+  <div class="compare" id="compare">
+    <div><span>3G</span><i style="--w:1%"></i><b>≈ 2 Mb/s</b></div>
+    <div><span>4G</span><i style="--w:9%"></i><b>≈ 100 Mb/s</b></div>
+    <div><span>5G</span><i style="--w:100%"></i><b>≈ 1 Gb/s et plus</b></div>
+  </div>
+
+  <p class="fact" id="fact"><b>3 avril 2019 :</b> la Corée du Sud ouvre le premier réseau 5G commercial au monde. En France, il arrive fin 2020.</p>
+</main>
+
+<div class="streak" id="streak" aria-hidden="true"><span class="tux-sprite walk"></span></div>
+</body>
+</html>

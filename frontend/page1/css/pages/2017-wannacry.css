@@ -1,0 +1,99 @@
+/* 2017 · WannaCry — le téléphone pris en otage */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body { font: 14px/1.45 Tahoma, Verdana, "DejaVu Sans", sans-serif; background: #0e1a2b; color: #fff; transition: background 1.2s; }
+body.infected { background: #3b0000; }
+body.shake { animation: shake .35s linear; }
+@keyframes shake { 20% { transform: translate(-8px, 4px); } 40% { transform: translate(7px, -5px); } 60% { transform: translate(-5px, 3px); } 80% { transform: translate(4px, -2px); } }
+
+/* ---------- le téléphone de 2016 ---------- */
+.mini-phone { position: fixed; left: 50%; top: 50%; width: 300px; height: 580px; margin: -290px 0 0 -150px; border-radius: 38px; padding: 56px 12px 64px;
+  background: linear-gradient(145deg, #f2f2f2, #cfd3d8); box-shadow: 0 0 0 2px #9aa0a8, 0 30px 60px rgba(0,0,0,.5); z-index: 5; }
+.mini-screen { position: relative; height: 100%; border-radius: 4px; overflow: hidden; background: linear-gradient(#5ec8f2, #7fd9a6); display: grid; place-items: center; }
+.capture-card { width: 84%; padding: 18px 14px; border-radius: 16px; background: rgba(255,255,255,.95); color: #234; text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,.25); }
+.capture-card b { display: block; font-size: 18px; margin-top: 8px; }
+.capture-card small { display: block; color: #567; }
+.cc-ball { width: 60px; height: 60px; margin: 0 auto; border-radius: 50%; background: linear-gradient(#e53e3e 0 46%, #1a1a1a 46% 54%, #f7f7f7 54%); box-shadow: 0 0 20px 6px #ffe066; }
+.cc-files { display: flex; flex-direction: column; gap: 3px; margin-top: 14px; font: 11px monospace; color: #345; text-align: left; }
+.cc-files span { padding: 3px 6px; background: #eef4f8; border-radius: 4px; }
+.cc-files span.enc { background: #ffd7d7; color: #a00; }
+.mini-screen.corrupt { animation: corrupt .2s steps(2) infinite; }
+@keyframes corrupt { 50% { filter: hue-rotate(140deg) contrast(2.4) saturate(3); transform: translateX(3px); } }
+
+/* ---------- fenêtre de rançon ---------- */
+.ransom { position: fixed; left: 50%; top: 50%; width: min(940px, 96vw); max-height: 94vh; transform: translate(-50%, -50%); z-index: 10;
+  background: #8b0d0d; border: 1px solid #000; box-shadow: 0 30px 80px rgba(0,0,0,.7); display: flex; flex-direction: column; }
+.ransom.appear { animation: r-in .5s cubic-bezier(.2,1.3,.4,1); }
+@keyframes r-in { from { transform: translate(-50%, -50%) scale(.2); opacity: 0; } }
+.ransom.leave { animation: r-out .8s ease-in forwards; }
+@keyframes r-out { to { transform: translate(-50%, -50%) scale(.6) rotate(-6deg); opacity: 0; filter: grayscale(1); } }
+.r-title { display: flex; justify-content: space-between; padding: 4px 8px; background: linear-gradient(#e8e8e8, #c9c9c9); color: #000; font-size: 13px; }
+.r-x { padding: 0 6px; }
+.r-body { display: grid; grid-template-columns: 250px 1fr; gap: 16px; padding: 16px; overflow: auto; }
+@media (max-width: 720px) { .r-body { grid-template-columns: 1fr; } .r-left { display: none !important; } }
+.r-left { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.r-lock { position: relative; width: 110px; height: 120px; }
+.r-lock .shackle { position: absolute; left: 22px; top: 0; width: 66px; height: 70px; border: 13px solid #e6e6e6; border-bottom: 0; border-radius: 40px 40px 0 0; transform-origin: 85% 100%; transition: transform .6s cubic-bezier(.3,1.6,.5,1); }
+.r-lock .lbody { position: absolute; left: 0; right: 0; bottom: 0; height: 66px; border-radius: 8px; background: linear-gradient(#f4d03f, #c99a06); box-shadow: inset 0 -6px 0 rgba(0,0,0,.2); }
+.r-lock .lbody::after { content: ""; position: absolute; left: 50%; top: 18px; width: 14px; height: 26px; margin-left: -7px; border-radius: 7px 7px 3px 3px; background: #4a3400; }
+.r-lock.open .shackle { transform: translateY(-18px) rotate(35deg); }
+.r-timer { width: 100%; padding: 8px; border: 1px solid #e6a; background: rgba(0,0,0,.15); text-align: center; }
+.r-timer small { display: block; color: #ffdede; }
+.r-timer b { display: block; color: #ffd83f; font-size: 15px; margin-bottom: 4px; }
+.r-clock { font: bold 30px "DejaVu Sans Mono", "Courier New", monospace; letter-spacing: 1px; }
+.r-right h1 { margin: 0 0 10px; font-size: 26px; text-align: center; }
+.r-text { background: #fff; color: #111; padding: 10px 14px; max-height: 230px; overflow: auto; }
+.r-text h3 { margin: 6px 0 2px; font-size: 15px; }
+.r-text p { margin: 0 0 6px; }
+.r-pay { display: flex; gap: 12px; align-items: center; margin-top: 12px; }
+.btc { width: 120px; flex-shrink: 0; padding: 8px; border-radius: 6px; background: #f7931a; color: #fff; text-align: center; font: bold 16px Tahoma, sans-serif; }
+.btc small { display: block; font-size: 10px; }
+.r-addr { flex: 1; }
+.r-addr small { display: block; color: #ffd83f; margin-bottom: 4px; }
+.r-addr input { width: 100%; padding: 6px 8px; font: 15px monospace; border: 1px solid #000; background: #fff; color: #000; }
+.r-addr.receiving input { box-shadow: 0 0 0 3px #3bff6a, 0 0 20px #3bff6a; }
+.r-progress { position: relative; height: 24px; margin-top: 10px; background: #300; border: 1px solid #000; }
+.r-progress i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(#5bff86, #18a53e); transition: width .3s; }
+.r-progress span { position: relative; display: block; text-align: center; line-height: 22px; font-weight: bold; text-shadow: 0 1px 2px #000; }
+.r-buttons { display: flex; gap: 12px; margin-top: 12px; }
+.r-buttons button { flex: 1; padding: 9px; font: bold 14px Tahoma, sans-serif; border: 1px solid #000; background: linear-gradient(#f4f4f4, #cfcfcf); cursor: pointer; }
+.r-buttons button:disabled { color: #888; cursor: not-allowed; }
+.r-buttons button.ok { background: linear-gradient(#7dff9e, #22b14c); color: #000; }
+
+/* ---------- chaînes ---------- */
+.chains { position: fixed; inset: 0; z-index: 20; pointer-events: none; }
+.chain { position: absolute; left: 50%; top: 50%; height: 34px; width: 160vmax; margin-left: -80vmax; margin-top: -17px;
+  background:
+    radial-gradient(ellipse 22px 13px at 22px 17px, transparent 55%, #9aa3ad 58% 78%, transparent 81%) 0 0 / 44px 34px repeat-x,
+    radial-gradient(ellipse 8px 13px at 0 17px, #c7ced6 0 40%, #6f7780 60%, transparent 70%) 0 0 / 44px 34px repeat-x;
+  filter: drop-shadow(0 6px 4px rgba(0,0,0,.6)); }
+.chain.piece { width: 120px; margin: 0; }
+.big-lock { position: fixed; left: 50%; top: 50%; z-index: 21; width: 120px; height: 130px; margin: -65px 0 0 -60px; pointer-events: none; }
+.big-lock .shackle { position: absolute; left: 24px; top: 0; width: 72px; height: 74px; border: 14px solid #cfd6dc; border-bottom: 0; border-radius: 44px 44px 0 0; transform-origin: 85% 100%; transition: transform .5s cubic-bezier(.3,1.6,.5,1); }
+.big-lock .lbody { position: absolute; left: 0; right: 0; bottom: 0; height: 74px; border-radius: 10px; background: linear-gradient(#5b636b, #2d3338); box-shadow: inset 0 -6px 0 rgba(0,0,0,.3), 0 10px 20px rgba(0,0,0,.6); }
+.big-lock .lbody::after { content: "₿"; position: absolute; inset: 0; display: grid; place-items: center; color: #f7931a; font: bold 36px Tahoma, sans-serif; }
+.big-lock.open .shackle { transform: translateY(-20px) rotate(35deg); }
+
+/* ---------- popups d'erreur ---------- */
+.errors { position: fixed; inset: 0; z-index: 15; pointer-events: none; }
+.err { position: absolute; width: 290px; background: #ece9d8; color: #000; border: 1px solid #0a246a; box-shadow: 3px 3px 10px rgba(0,0,0,.5); font: 12px Tahoma, sans-serif; animation: err-in .15s steps(2); }
+.err .t { display: flex; justify-content: space-between; padding: 3px 6px; color: #fff; font-weight: bold; background: linear-gradient(90deg, #0a246a, #3a6ea5); }
+.err .b { display: flex; gap: 10px; align-items: center; padding: 10px; }
+.err .i { width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; background: #d11; color: #fff; display: grid; place-items: center; font: bold 20px Tahoma, sans-serif; }
+.err .ok { display: block; margin: 0 auto 8px; padding: 2px 18px; border: 1px solid #000; background: #ece9d8; font: 12px Tahoma, sans-serif; }
+.err.closing { animation: err-out .25s ease-in forwards; }
+@keyframes err-in { from { transform: scale(.6); opacity: 0; } }
+@keyframes err-out { to { transform: scale(.4); opacity: 0; } }
+
+/* ---------- Tux le sauveur ---------- */
+.hero { position: fixed; left: 0; top: 0; width: 120px; height: 120px; z-index: 30; pointer-events: none; filter: drop-shadow(0 8px 6px rgba(0,0,0,.5)); }
+.coin { position: fixed; z-index: 31; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffd28a, #f7931a 60%, #b0640a); color: #fff; font: bold 18px/30px Tahoma, sans-serif; text-align: center; pointer-events: none; box-shadow: 0 0 10px #f7931a; }
+.story-bubble { position: fixed; z-index: 32; max-width: min(460px, 90vw); padding: 12px 16px; background: #fff; color: #111; border: 3px solid #111; border-radius: 14px;
+  font: 600 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; box-shadow: 6px 6px 0 rgba(0,0,0,.4); cursor: pointer; animation: guide-pop .25s cubic-bezier(.2,1.6,.4,1); }
+.story-bubble .more { display: block; margin-top: 6px; font-size: 12px; color: #c77d00; }
+.story-bubble .next-btn { margin-top: 10px; }
+
+.after { position: fixed; left: 20px; top: 50%; transform: translateY(-50%); width: 330px; z-index: 25; animation: guide-pop .4s cubic-bezier(.2,1.4,.4,1); }
+.after ul { margin: 6px 0; padding-left: 18px; }
+.after .moral { margin: 8px 0 0; padding: 8px; border-radius: 8px; background: #e6fff0; border: 1px solid #5c9; font-weight: 600; }
+@media (max-width: 900px) { .after { display: none; } }

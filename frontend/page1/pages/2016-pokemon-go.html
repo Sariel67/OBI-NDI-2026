@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr" data-root="../">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attrape-les tous · 2016</title>
+<link rel="stylesheet" href="../css/common.css">
+<link rel="stylesheet" href="../css/pages/2016-pokemon-go.css">
+<script src="../js/common/timeline.js"></script>
+<script src="../js/common/transitions.js"></script>
+<script src="../js/common/music.js"></script>
+<script src="../js/common/guide.js" defer></script>
+<script src="../js/pages/2016-pokemon-go.js" defer></script>
+</head>
+<body data-page="2016-pokemon-go">
+
+<aside class="cartel pgo-cartel">
+  <div class="date">6 juillet 2016</div>
+  <h3>Pokémon GO</h3>
+  <p>Le jeu sort aux États-Unis, puis en France le 24 juillet. Pour attraper des créatures, il faut <b>marcher dans la vraie rue</b> : la carte du jeu, c'est la carte du monde.</p>
+  <p>C'est la première fois que la <b>réalité augmentée</b> arrive dans des centaines de millions de poches : la créature apparaît par-dessus l'image de la caméra.</p>
+  <p class="pgo-small">Carte : © les contributeurs d'OpenStreetMap · Vue de rue : Google Street View</p>
+</aside>
+
+<div class="phone-wrap" id="phoneWrap">
+  <div class="phone">
+    <div class="phone-cam"></div>
+    <div class="screen" id="screen">
+      <div class="status"><span>TuxMobile 4G</span><span id="clock">--:--</span><span>87 % ▮</span></div>
+
+      <!-- ===== carte ===== -->
+      <section class="map-view" id="mapView">
+        <div class="map-3d"><div class="map-plane" id="mapPlane"><div class="tiles" id="tiles"></div><div class="range"></div></div></div>
+        <div class="map-sky"></div>
+        <div class="avatar" aria-hidden="true"><div class="avatar-ring"></div><div class="avatar-body"></div></div>
+        <button class="wild-tux" id="wildTux" aria-label="Un Tux sauvage : touche-le"><span class="leaves"></span><span class="tux-sprite idle"></span></button>
+        <div class="map-top"><span class="pin">📍</span><span id="streetName">…</span></div>
+        <div class="map-hint" id="mapHint">Un Tux sauvage rôde près de toi ! Touche-le.</div>
+        <div class="map-attrib">© OpenStreetMap</div>
+      </section>
+
+      <!-- ===== rencontre en réalité augmentée ===== -->
+      <section class="encounter" id="encounter" hidden>
+        <div class="ar-bg">
+          <div class="ar-drawn" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+          <iframe id="sv" title="Vue de la rue (Google Street View)" tabindex="-1" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="ar-noise"></div>
+        </div>
+        <div class="enc-top">
+          <div class="enc-name">Tux <small>PC 1991</small></div>
+          <div class="enc-bar"><i></i></div>
+        </div>
+        <div class="enc-tux" id="encTux">
+          <div class="ring" id="ring"></div>
+          <div class="enc-shadow"></div>
+          <span class="tux-sprite" id="encSprite"></span>
+        </div>
+        <div class="ball" id="ball" aria-label="Balle : fais-la glisser vers le haut pour la lancer" role="button"><i></i></div>
+        <div class="enc-msg" id="encMsg">Fais glisser la balle vers Tux !</div>
+        <button class="ar-toggle" id="arToggle" title="Changer de fond">🎨 Vue dessinée</button>
+        <button class="run" id="run" title="Retour à la carte">🏃</button>
+      </section>
+    </div>
+    <div class="phone-btn"></div>
+  </div>
+</div>
+</body>
+</html>

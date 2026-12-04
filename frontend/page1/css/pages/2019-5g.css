@@ -1,0 +1,48 @@
+/* 2019 · 5G — ça va très vite */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body { display: grid; place-items: center; color: #e6f6ff; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(circle at 50% 40%, #1e1b4b, #0b0a1f 70%); }
+body::before { content: ""; position: fixed; inset: -50%; background: repeating-conic-gradient(from 0deg, rgba(168,85,247,.07) 0 4deg, transparent 4deg 12deg); animation: spin 40s linear infinite; }
+body.fast::before { animation-duration: 1.5s; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.net { position: fixed; top: 14px; left: 16px; display: flex; align-items: center; gap: 8px; font: 800 22px system-ui, sans-serif; }
+.net .bars { display: flex; align-items: flex-end; gap: 2px; height: 18px; }
+.net .bars i { width: 5px; background: #e6f6ff; border-radius: 1px; }
+.net .bars i:nth-child(1) { height: 5px; } .net .bars i:nth-child(2) { height: 9px; } .net .bars i:nth-child(3) { height: 13px; } .net .bars i:nth-child(4) { height: 18px; }
+.net b.five { color: #a855f7; text-shadow: 0 0 14px #a855f7; animation: pop .4s cubic-bezier(.2,1.8,.4,1); }
+@keyframes pop { from { transform: scale(2.4); } }
+
+.speed { position: relative; z-index: 1; width: min(520px, 94vw); text-align: center; }
+.gauge { position: relative; width: 100%; }
+.gauge svg { width: 100%; display: block; }
+.track { fill: none; stroke: rgba(255,255,255,.1); stroke-width: 22; stroke-linecap: round; }
+.fill { fill: none; stroke: url(#g); stroke-width: 22; stroke-linecap: round; stroke-dasharray: 377; stroke-dashoffset: 377; }
+#needle { transform-origin: 150px 170px; transform: rotate(-90deg); }
+#needle line { stroke: #fff; stroke-width: 5; stroke-linecap: round; }
+#needle circle { fill: #fff; }
+.value { position: absolute; left: 0; right: 0; top: 52%; font-weight: 800; }
+.value b { font-size: 46px; font-variant-numeric: tabular-nums; }
+.value span { margin-left: 6px; opacity: .7; }
+.go { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -40px 0 0 -60px; border-radius: 50%; border: 3px solid #a855f7; background: radial-gradient(#312e81, #1e1b4b); color: #fff; font: 900 34px system-ui, sans-serif; letter-spacing: 2px; cursor: pointer; box-shadow: 0 0 30px rgba(168,85,247,.6); animation: breathe 1.6s ease-in-out infinite; }
+.go:hover { background: radial-gradient(#4c1d95, #1e1b4b); }
+@keyframes breathe { 50% { box-shadow: 0 0 60px rgba(168,85,247,.9); } }
+.go.gone { display: none; }
+
+.dl { margin: 10px auto 0; width: 86%; opacity: 0; transition: opacity .3s; font-size: 14px; }
+.dl.on { opacity: 1; }
+.dl-bar { height: 8px; margin-top: 4px; border-radius: 4px; background: rgba(255,255,255,.12); overflow: hidden; }
+.dl-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #22d3ee, #a855f7); }
+
+.compare { margin: 18px auto 0; width: 86%; text-align: left; opacity: 0; transition: opacity .4s; }
+.compare.on { opacity: 1; }
+.compare div { display: grid; grid-template-columns: 40px 1fr 140px; gap: 10px; align-items: center; margin: 6px 0; font-size: 14px; }
+.compare span { font-weight: 800; }
+.compare i { height: 10px; border-radius: 5px; background: linear-gradient(90deg, #22d3ee, #a855f7); width: 0; transition: width 1s cubic-bezier(.2,.8,.2,1); }
+.compare.on i { width: var(--w); }
+.fact { margin: 18px auto 0; width: 90%; opacity: 0; transition: opacity .4s; }
+.fact.on { opacity: 1; }
+
+.streak { position: fixed; left: 0; top: 70%; width: 90px; height: 90px; z-index: 2; transform: translateX(-200px); pointer-events: none; }
+.streak::before { content: ""; position: absolute; right: 70%; top: 30%; width: 60vw; height: 40%; background: repeating-linear-gradient(transparent 0 6px, rgba(168,85,247,.7) 6px 8px); mask-image: linear-gradient(90deg, transparent, #000); -webkit-mask-image: linear-gradient(90deg, transparent, #000); }

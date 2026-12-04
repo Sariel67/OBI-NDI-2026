@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr" data-root="../">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Président symbolique · 2037 (fiction)</title>
+<link rel="stylesheet" href="../css/common.css">
+<link rel="stylesheet" href="../css/pages/2037-presidents.css">
+<script src="../js/common/timeline.js"></script>
+<script src="../js/common/transitions.js"></script>
+<script src="../js/common/music.js"></script>
+<script src="../js/common/guide.js" defer></script>
+<script src="../js/pages/2037-presidents.js" defer></script>
+</head>
+<body data-page="2037-presidents" data-guide-corner>
+<div class="fiction-banner">🔮 Fiction · scénario imaginé</div>
+
+<main class="office">
+  <header class="desk-head">
+    <div class="seal">★</div>
+    <div>
+      <small>Bureau présidentiel · Lundi 2 mars 2037</small>
+      <h1>Ta journée de Président·e</h1>
+      <p>Toutes les décisions importantes sont prises par <b>Omnia-Gouvernance</b>. Toi, tu es… le visage.</p>
+    </div>
+  </header>
+
+  <section class="agenda">
+    <h2>📋 Agenda du jour <span id="done">0 / 4 tâches symboliques</span></h2>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="scene" id="scene">
+    <div class="ribbon" id="ribbon"><span></span></div>
+    <div class="podium">🎤</div>
+    <div class="crowd" id="crowd"></div>
+    <span class="tux-sprite idle" id="tuxPres"></span>
+    <p class="caption" id="caption">Clique sur une tâche de l'agenda.</p>
+  </section>
+
+  <div class="end cartel" id="end" hidden>
+    <b>Tux, conseiller (humain… enfin, manchot) :</b>
+    <span id="endText"></span>
+    <button class="next-btn" id="next" hidden>▶ 2041</button>
+  </div>
+</main>
+</body>
+</html>

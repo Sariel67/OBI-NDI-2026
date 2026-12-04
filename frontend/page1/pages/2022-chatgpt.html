@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr" data-root="../">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TuxGPT · 2022</title>
+<link rel="stylesheet" href="../css/common.css">
+<link rel="stylesheet" href="../css/pages/2022-chatgpt.css">
+<script src="../js/common/timeline.js"></script>
+<script src="../js/common/transitions.js"></script>
+<script src="../js/common/music.js"></script>
+<script src="../js/common/guide.js" defer></script>
+<script src="../js/pages/2022-chatgpt.js" defer></script>
+</head>
+<body data-page="2022-chatgpt" data-guide-corner>
+
+<div class="app">
+  <aside class="side">
+    <button class="new-chat">+ Nouvelle discussion</button>
+    <div class="hist">
+      <div class="h-title">Aujourd'hui</div>
+      <div class="h-item active">Devoirs de NSI (urgent)</div>
+      <div class="h-title">Précédemment</div>
+      <div class="h-item">Recette du hareng fumé</div>
+      <div class="h-item">Pourquoi la banquise fond ?</div>
+    </div>
+    <div class="cartel side-cartel">
+      <div class="date">30 novembre 2022</div>
+      <h3>ChatGPT</h3>
+      <p>Une IA qui discute comme un humain, ouverte à tous gratuitement. <b>1 million</b> d'utilisateurs en 5 jours, environ <b>100 millions</b> en deux mois : du jamais vu.</p>
+    </div>
+    <button class="next-btn side-next" id="toAiAct" hidden>▶ 2024 : qui surveille les IA ?</button>
+  </aside>
+
+  <main class="main">
+    <header class="top"><b>TuxGPT</b> <span>aperçu de recherche · version du 30 nov. 2022</span></header>
+    <div class="log" id="log"></div>
+    <div class="suggest" id="suggest"></div>
+    <form class="composer" id="composer" autocomplete="off">
+      <input id="input" placeholder="Envoyer un message…" disabled aria-label="Message">
+      <button id="send" disabled aria-label="Envoyer">➤</button>
+    </form>
+    <p class="disclaimer">TuxGPT peut produire des informations fausses sur des personnes, des lieux ou des faits.</p>
+  </main>
+</div>
+
+<!-- le captcha à l'envers -->
+<div class="captcha-wrap" id="captchaWrap" hidden>
+  <div class="captcha" id="captcha" role="dialog" aria-modal="true" aria-labelledby="capTitle">
+    <div class="cap-head">
+      <div><small>Vérification de sécurité</small><b id="capTitle">Prouvez que vous n'êtes <u>pas</u> une IA</b></div>
+      <div class="cap-steps"><i class="on"></i><i></i><i></i></div>
+    </div>
+
+    <div class="cap-step" data-step="1">
+      <label class="cap-check" id="capCheck"><span class="box" id="capBox"></span> Je ne suis pas une IA</label>
+      <p class="cap-msg" id="capMsg1"></p>
+    </div>
+
+    <div class="cap-step" data-step="2" hidden>
+      <p class="cap-q">Sélectionnez toutes les <b>mains humaines</b> (5 doigts).</p>
+      <div class="hands" id="hands"></div>
+      <button class="cap-btn" id="checkHands">Vérifier</button>
+      <p class="cap-msg" id="capMsg2"></p>
+    </div>
+
+    <div class="cap-step" data-step="3" hidden>
+      <p class="cap-q">Combien y a-t-il de lettres <b>« r »</b> dans le mot anglais <b>« strawberry »</b> ?</p>
+      <form id="rForm" class="r-form"><input id="rInput" inputmode="numeric" maxlength="2" aria-label="Nombre de r"><button class="cap-btn">Valider</button></form>
+      <p class="cap-msg" id="capMsg3"></p>
+    </div>
+
+    <div class="cap-step" data-step="4" hidden>
+      <div class="cap-ok">✓</div>
+      <p class="cap-q"><b>Humain vérifié.</b> Bienvenue sur TuxGPT.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

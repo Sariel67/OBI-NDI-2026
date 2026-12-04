@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr" data-root="../">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Règlement européen sur l'IA · 2024</title>
+<link rel="stylesheet" href="../css/common.css">
+<link rel="stylesheet" href="../css/pages/2024-ai-act.css">
+<script src="../js/common/timeline.js"></script>
+<script src="../js/common/transitions.js"></script>
+<script src="../js/common/music.js"></script>
+<script src="../js/common/guide.js" defer></script>
+<script src="../js/pages/2024-ai-act.js" defer></script>
+</head>
+<body data-page="2024-ai-act" data-guide-corner>
+
+<header class="eu-head">
+  <div class="stars" aria-hidden="true"></div>
+  <div>
+    <small>Journal officiel de l'Union européenne · Règlement (UE) 2024/1689</small>
+    <h1>La première loi au monde sur l'intelligence artificielle</h1>
+    <p>Entrée en vigueur le <b>1er août 2024</b>. Plus une IA présente de risques pour les gens, plus elle est encadrée. À toi de classer ces IA dans la pyramide !</p>
+  </div>
+</header>
+
+<main class="board">
+  <section class="pyramid" id="pyramid" aria-label="Pyramide des risques">
+    <div class="tier t0" data-tier="0"><b>Risque inacceptable</b><span>Interdit</span><div class="slot"></div></div>
+    <div class="tier t1" data-tier="1"><b>Haut risque</b><span>Contrôles stricts avant la mise sur le marché</span><div class="slot"></div></div>
+    <div class="tier t2" data-tier="2"><b>Risque limité</b><span>Obligation de transparence : dire que c'est une IA</span><div class="slot"></div></div>
+    <div class="tier t3" data-tier="3"><b>Risque minimal</b><span>Libre</span><div class="slot"></div></div>
+  </section>
+
+  <section class="deck-wrap">
+    <h2>IA à classer <small id="left"></small></h2>
+    <p class="how">Glisse chaque carte sur un étage, ou clique sur une carte puis sur un étage.</p>
+    <div class="deck" id="deck"></div>
+    <div class="actions">
+      <button class="next-btn" id="check" disabled>Vérifier</button>
+      <span class="score" id="score"></span>
+    </div>
+  </section>
+</main>
+
+<section class="calendar">
+  <h2>Le calendrier</h2>
+  <ol>
+    <li><b>12 juillet 2024</b> Publication au Journal officiel de l'UE</li>
+    <li class="big"><b>1er août 2024</b> Entrée en vigueur</li>
+    <li><b>2 février 2025</b> Les IA interdites doivent disparaître</li>
+    <li><b>2 août 2025</b> Règles pour les IA « à usage général », comme les chatbots</li>
+    <li><b>2 août 2026</b> La plupart des règles s'appliquent</li>
+  </ol>
+  <p class="fine">Amendes : jusqu'à <b>35 millions d'euros</b> ou <b>7 %</b> du chiffre d'affaires mondial.</p>
+  <div class="future" id="future">
+    <p>Voilà pour le passé. Et si on imaginait la suite ? Attention : à partir d'ici, <b>tout est inventé</b>.</p>
+    <button class="next-btn" id="toFuture">🔮 Entrer dans le futur (2028)</button>
+  </div>
+</section>
+</body>
+</html>

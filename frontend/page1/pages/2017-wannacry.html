@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr" data-root="../">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oups, vos fichiers ont été chiffrés · 2017</title>
+<link rel="stylesheet" href="../css/common.css">
+<link rel="stylesheet" href="../css/pages/2017-wannacry.css">
+<script src="../js/common/timeline.js"></script>
+<script src="../js/common/transitions.js"></script>
+<script src="../js/common/music.js"></script>
+<script src="../js/common/guide.js" defer></script>
+<script src="../js/pages/2017-wannacry.js" defer></script>
+</head>
+<body data-page="2017-wannacry" data-guide-corner>
+
+<!-- le téléphone de 2016, au moment où Tux vient d'être attrapé -->
+<div class="mini-phone" id="miniPhone">
+  <div class="mini-screen" id="miniScreen">
+    <div class="capture-card">
+      <div class="cc-ball"></div>
+      <b>Tux a été attrapé !</b>
+      <small id="ccStreet">quelque part dans la rue</small>
+      <div class="cc-files" id="ccFiles">
+        <span>capture_tux.dat</span><span>photos_vacances.jpg</span><span>devoirs_NSI.docx</span><span>playlist_2016.mp3</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- la fenêtre de rançon -->
+<div class="ransom" id="ransom" hidden>
+  <div class="r-title"><span>Wana Decrypt0r 2.0</span><span class="r-x">✕</span></div>
+  <div class="r-body">
+    <div class="r-left">
+      <div class="r-lock" id="rLock"><div class="shackle"></div><div class="lbody"></div></div>
+      <div class="r-timer">
+        <small>Le prix doublera le</small>
+        <b>15/05/2017 16:25</b>
+        <small>Temps restant</small>
+        <div class="r-clock" id="clock1">02:23:59:59</div>
+      </div>
+      <div class="r-timer">
+        <small>Vos fichiers seront perdus le</small>
+        <b>19/05/2017 16:25</b>
+        <small>Temps restant</small>
+        <div class="r-clock" id="clock2">06:23:59:59</div>
+      </div>
+    </div>
+    <div class="r-right">
+      <h1>Oups, vos fichiers ont été chiffrés !</h1>
+      <div class="r-text">
+        <h3>Que s'est-il passé ?</h3>
+        <p>Vos photos, vos documents, vos captures… sont devenus illisibles. Ils ont été <b>chiffrés</b>. Sans notre clé de déchiffrement, personne ne peut les récupérer.</p>
+        <h3>Puis-je récupérer mes fichiers ?</h3>
+        <p>Bien sûr. Il suffit de payer. Vous avez 3 jours. Ensuite, le prix double. Après 7 jours, vos fichiers seront perdus pour toujours.</p>
+        <h3>Comment payer ?</h3>
+        <p>Paiement uniquement en <b>bitcoins</b>.</p>
+      </div>
+      <div class="r-pay" id="rPay">
+        <div class="btc">₿ bitcoin<small>ACCEPTÉ ICI</small></div>
+        <div class="r-addr">
+          <small>Envoyez l'équivalent de 300 $ en bitcoins à cette adresse :</small>
+          <input id="addr" readonly value="1TuxBanquiseHarengPingouin2017zq">
+        </div>
+      </div>
+      <div class="r-progress" id="rProgress" hidden><i id="rBar"></i><span id="rProgText">Paiement en cours…</span></div>
+      <div class="r-buttons">
+        <button id="btnCheck">Vérifier le paiement</button>
+        <button id="btnDecrypt" disabled>Déchiffrer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="chains" id="chains" aria-hidden="true"></div>
+<div class="errors" id="errors" aria-hidden="true"></div>
+
+<!-- Tux le sauveur -->
+<div class="hero" id="hero" hidden><span class="tux-sprite walk" id="heroSprite"></span></div>
+<div class="story-bubble" id="story" hidden></div>
+
+<!-- après le sauvetage -->
+<aside class="cartel after" id="after" hidden>
+  <div class="date">12 mai 2017</div>
+  <h3>WannaCry, le rançongiciel mondial</h3>
+  <ul>
+    <li>Plus de <b>200 000</b> ordinateurs touchés dans <b>150 pays</b> en quelques jours.</li>
+    <li>Hôpitaux britanniques (NHS), usines Renault, trains allemands…</li>
+    <li>Rançon : 300 $ en bitcoins, puis 600 $.</li>
+    <li>Une faille de Windows corrigée en mars 2017 : les ordinateurs à jour étaient protégés.</li>
+  </ul>
+  <p class="moral">🛡️ Fais tes mises à jour, fais des sauvegardes, et ne paie jamais une rançon.</p>
+</aside>
+</body>
+</html>

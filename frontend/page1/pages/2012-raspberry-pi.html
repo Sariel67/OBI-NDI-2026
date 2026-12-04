@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr" data-root="../">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raspberry Pi · 2012</title>
+<link rel="stylesheet" href="../css/common.css">
+<link rel="stylesheet" href="../css/pages/2012-raspberry-pi.css">
+<script src="../js/common/timeline.js"></script>
+<script src="../js/common/transitions.js"></script>
+<script src="../js/common/music.js"></script>
+<script src="../js/common/guide.js" defer></script>
+<script src="../js/common/tux-platformer.js" defer></script>
+<script src="../js/pages/2012-raspberry-pi.js" defer></script>
+</head>
+<body data-page="2012-raspberry-pi">
+
+<div class="stage-wrap" id="stageWrap">
+<div class="stage" id="stage">
+
+  <header class="pi-header">
+    <div class="pi-logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div>
+      <div class="pi-date">29 février 2012</div>
+      <h1>Raspberry Pi : un ordinateur à 35 $</h1>
+      <p>La carte de crédit qui a appris la programmation à des millions d'enfants. Clique sur un composant (ou marche dessus avec Tux et appuie sur <kbd>E</kbd>).</p>
+    </div>
+  </header>
+
+  <div class="desk" id="desk">
+    <!-- l'écran branché en HDMI : il affiche le monde de blocs de la salle précédente -->
+    <div class="monitor">
+      <div class="monitor-screen" id="monitorScreen">
+        <img id="monitorShot" alt="Le monde de blocs de la salle 2011, affiché sur l'écran du Raspberry Pi">
+        <div class="monitor-caption">Minecraft: Pi Edition · 2013 · gratuit</div>
+      </div>
+      <div class="monitor-brand">PiVision 17"</div>
+      <div class="monitor-foot"></div>
+    </div>
+
+    <!-- la carte : chaque composant est un élément cliquable (et une plateforme pour Tux) -->
+    <div class="board" id="board">
+      <div class="silk silk-name">Raspberry Pi (c) 2011.12</div>
+      <div class="silk silk-model">Model B</div>
+      <div class="part gpio" data-part="gpio" title="GPIO"><div class="pins" id="pins"></div></div>
+      <div class="part rca" data-part="rca" title="Sortie vidéo composite"></div>
+      <div class="part audio" data-part="audio" title="Sortie audio"></div>
+      <div class="part dsi" data-part="dsi" title="Connecteur écran (DSI)"></div>
+      <div class="part soc" data-part="soc" title="Processeur BCM2835"><span>BROADCOM<br>BCM2835</span></div>
+      <div class="part lan" data-part="lan" title="Contrôleur USB / réseau"><span>LAN9512</span></div>
+      <div class="part usb" data-part="usb" title="Ports USB"><i></i><i></i></div>
+      <div class="part eth" data-part="eth" title="Prise réseau"><i></i></div>
+      <div class="part csi" data-part="csi" title="Connecteur caméra (CSI)"></div>
+      <div class="part hdmi" data-part="hdmi" title="Sortie HDMI"><i></i></div>
+      <div class="part power" data-part="power" title="Alimentation micro-USB"><i></i></div>
+      <div class="part sd" data-part="sd" title="Carte SD"><span>SD<br>Linux</span></div>
+      <div class="part leds" data-part="leds" title="Voyants"><i class="act" id="ledAct"></i><i class="pwr"></i><i></i><i></i><i></i></div>
+    </div>
+
+    <!-- plaque d'essai : une LED branchée sur la GPIO -->
+    <div class="breadboard part" data-part="breadboard" id="breadboard">
+      <div class="bb-holes"></div>
+      <div class="led" id="led"><i></i></div>
+      <div class="resistor"></div>
+      <div class="bb-label">LED + résistance</div>
+    </div>
+
+    <!-- module GPS, branché plus tard -->
+    <div class="gps part" data-part="gps" id="gps" hidden>
+      <div class="gps-antenna"></div>
+      <div class="gps-led" id="gpsLed"></div>
+      <span>GPS</span>
+    </div>
+
+    <svg class="wires" id="wires" aria-hidden="true"></svg>
+    <div class="hdmi-cable" aria-hidden="true"></div>
+  </div>
+
+  <div class="bottom">
+    <section class="info cartel" id="info" aria-live="polite">
+      <h3 id="infoTitle">Un ordinateur entier sur une carte</h3>
+      <p id="infoText">Processeur, mémoire, sorties vidéo et son, USB, réseau… tout tient sur 85 × 56 mm. Il suffit d'ajouter un écran, un clavier et une carte SD avec Linux.</p>
+    </section>
+
+    <section class="terminal" id="terminal">
+      <div class="term-bar"><i></i><i></i><i></i><span>pi@raspberrypi: ~</span></div>
+      <div class="term-out" id="termOut"></div>
+      <form class="term-in" id="termForm" autocomplete="off">
+        <label for="termInput">pi@raspberrypi ~ $</label>
+        <input id="termInput" spellcheck="false" aria-label="Commande">
+      </form>
+      <div class="term-chips" id="termChips"></div>
+    </section>
+  </div>
+</div>
+</div>
+
+<div class="hint" aria-hidden="true">
+  <kbd data-k="left">Q</kbd><kbd data-k="right">D</kbd> bouger · <kbd data-k="jump">Espace</kbd> sauter (×2) · <kbd data-k="down">S</kbd> descendre · <kbd data-k="act">E</kbd> examiner
+</div>
+
+<img class="intro-shot" id="introShot" alt="" hidden>
+</body>
+</html>

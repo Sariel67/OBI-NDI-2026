@@ -1,0 +1,53 @@
+/* 2011 · BlocTux — hommage aux jeux de blocs */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #8fc9f0; }
+body { font-family: "Courier New", ui-monospace, monospace; user-select: none; }
+#game { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; cursor: crosshair; image-rendering: pixelated; }
+
+/* les panneaux du jeu ont un style « pixel » : bord dur, ombre pleine */
+.mc-cartel, .mc-goal, .mc-facts .fact, .mc-hotbar, .mc-say {
+  border: 3px solid #1b1b1b; box-shadow: inset -3px -3px 0 rgba(0,0,0,.35), inset 3px 3px 0 rgba(255,255,255,.35), 4px 4px 0 rgba(0,0,0,.35);
+}
+
+.mc-cartel { position: fixed; left: 12px; top: 12px; z-index: 20; width: 300px; background: #c6c6c6; color: #1b1b1b; padding: 10px 12px; }
+.mc-cartel h1 { margin: 0 0 6px; font-size: 22px; }
+.mc-cartel p { margin: 0 0 6px; font-size: 13px; line-height: 1.4; }
+.mc-cartel .mc-small { font-size: 12px; color: #333; }
+.mc-date { font-weight: bold; color: #2f6b2f; font-size: 13px; }
+.mc-cartel-toggle { position: absolute; top: 4px; right: 6px; border: 2px solid #1b1b1b; background: #8b8b8b; color: #fff; font: bold 12px monospace; width: 22px; height: 22px; cursor: pointer; }
+.mc-cartel.closed { width: auto; padding: 6px 40px 6px 10px; }
+.mc-cartel.closed .mc-cartel-body p, .mc-cartel.closed .mc-date { display: none; }
+.mc-cartel.closed h1 { font-size: 15px; margin: 0; }
+
+.mc-goal {
+  position: fixed; left: 50%; top: 12px; transform: translateX(-50%); z-index: 20;
+  display: flex; align-items: center; gap: 10px; padding: 6px 8px 6px 10px;
+  background: rgba(30,30,30,.82); color: #fff; font-size: 13px; max-width: calc(100vw - 680px); min-width: 300px;
+}
+@media (max-width: 1000px) { .mc-goal { top: auto; bottom: 74px; max-width: 94vw; } }
+.mc-goal-icon { width: 20px; height: 20px; flex-shrink: 0; background:
+  linear-gradient(#e2b84a 0 0) 4px 9px / 12px 2px no-repeat, linear-gradient(#e2b84a 0 0) 9px 3px / 2px 14px no-repeat,
+  linear-gradient(#111 0 0) 6px 6px / 8px 8px no-repeat, #1f7a3a; border: 2px solid #0b3d1c; }
+.mc-compass { display: inline-block; min-width: 54px; text-align: center; font-weight: bold; color: #ffdf5a; }
+.mc-skip { border: 2px solid #000; background: #6b6b6b; color: #fff; font: bold 11px monospace; padding: 3px 6px; cursor: pointer; }
+.mc-skip:hover { background: #8b8b8b; }
+
+.mc-facts { position: fixed; left: 12px; bottom: 60px; z-index: 20; display: flex; flex-direction: column; gap: 8px; width: 320px; pointer-events: none; }
+.mc-facts .fact { background: #f3e6c4; color: #2b1d0e; padding: 8px 10px; font-size: 13px; line-height: 1.4; animation: fact-in .35s steps(4); }
+.mc-facts .fact b { display: block; color: #8a4b00; margin-bottom: 2px; }
+.mc-facts .fact.out { animation: fact-out .4s steps(4) forwards; }
+@keyframes fact-in { from { transform: translateX(-110%); } }
+@keyframes fact-out { to { transform: translateX(-120%); opacity: 0; } }
+
+.mc-hotbar { position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 20; display: flex; gap: 2px; padding: 3px; background: rgba(40,40,40,.85); }
+.slot { position: relative; width: 44px; height: 44px; border: 2px solid #555; background: rgba(0,0,0,.25); cursor: pointer; display: grid; place-items: center; }
+.slot canvas { width: 30px; height: 30px; image-rendering: pixelated; }
+.slot.sel { border-color: #fff; box-shadow: 0 0 0 2px #000, inset 0 0 0 2px #000; }
+.slot.empty canvas { opacity: .25; }
+.slot .n { position: absolute; right: 2px; bottom: 0; color: #fff; font: bold 12px monospace; text-shadow: 2px 2px 0 #000; }
+.slot .k { position: absolute; left: 3px; top: 1px; color: #bbb; font: 9px monospace; }
+.slot-name { position: fixed; left: 50%; bottom: 66px; transform: translateX(-50%); z-index: 20; color: #fff; font: bold 13px monospace; text-shadow: 2px 2px 0 #000; pointer-events: none; transition: opacity .4s; }
+
+.mc-hint { left: auto; right: 96px; bottom: 10px; background: rgba(240,240,240,.92); font-family: "Courier New", monospace; max-width: 420px; }
+@media (max-width: 1100px) { .mc-hint { display: none; } }
+
+.mc-say { position: fixed; z-index: 25; max-width: 300px; padding: 8px 10px; background: #fff; color: #111; font: bold 14px/1.35 "Courier New", monospace; pointer-events: none; transform: translate(-50%, -100%); }

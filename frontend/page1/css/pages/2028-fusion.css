@@ -1,0 +1,42 @@
+/* 2028 · La grande fusion (fiction) — un journal holographique */
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { color: #d9f3ff; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-x: hidden;
+  background: radial-gradient(ellipse at 50% 0%, #10345a, #050b18 65%); }
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; background: repeating-linear-gradient(transparent 0 3px, rgba(120,220,255,.04) 3px 4px); }
+.holo-head { text-align: center; padding: 48px 20px 10px; }
+.paper { font: 600 11px/1 ui-monospace, monospace; letter-spacing: 3px; color: #7fd8ff; }
+h1 { margin: 12px auto 0; max-width: 900px; font: 800 clamp(24px, 4vw, 44px)/1.1 Georgia, serif; color: #fff; text-shadow: 0 0 18px rgba(120,220,255,.6); }
+h1.flash { animation: flash .6s ease-out; }
+@keyframes flash { from { color: #ffe066; transform: scale(1.04); } }
+.stage { display: grid; grid-template-columns: 1fr 1.3fr; gap: 20px; max-width: 1150px; margin: 10px auto; padding: 0 20px; align-items: center; }
+@media (max-width: 860px) { .stage { grid-template-columns: 1fr; } }
+
+.merge { position: relative; height: 360px; }
+.orb { position: absolute; top: 90px; width: 130px; height: 130px; border-radius: 50%; display: grid; place-items: center; text-align: center; font-weight: 800; color: #fff; transition: transform 1.2s cubic-bezier(.6,0,.3,1), opacity .6s; }
+.orb span { font-size: 14px; line-height: 1.2; }
+.orb.a { left: 4%; background: radial-gradient(circle at 35% 30%, #f3b38a, #c4643a 70%); box-shadow: 0 0 30px rgba(230,140,90,.6); }
+.orb.b { right: 4%; background: radial-gradient(circle at 35% 30%, #9ef0d0, #128a68 70%); box-shadow: 0 0 30px rgba(60,220,170,.6); }
+.orb.gov { left: 50%; top: 250px; width: 110px; height: 110px; margin-left: -55px; background: radial-gradient(circle at 35% 30%, #a8c2ff, #2747a8 70%); box-shadow: 0 0 30px rgba(90,130,255,.6); opacity: 0; transform: translateY(80px); }
+.orb.gov span { font-size: 11px; }
+.orb.gov.in { opacity: 1; transform: none; }
+.orb.merged { left: 50%; width: 170px; height: 170px; margin-left: -85px; top: 70px; background: conic-gradient(from 0deg, #c4643a, #128a68, #2747a8, #c4643a); box-shadow: 0 0 60px rgba(200,140,255,.8); animation: spin 6s linear infinite, pulse 1.6s ease-in-out infinite alternate; }
+.orb.merged span { font-size: 26px; letter-spacing: 4px; background: rgba(5,11,24,.7); padding: 6px 12px; border-radius: 8px; animation: spin 6s linear infinite reverse; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { to { box-shadow: 0 0 110px rgba(200,140,255,1); } }
+.sign { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); }
+
+.world { text-align: center; }
+#map { width: 100%; filter: drop-shadow(0 0 8px rgba(120,220,255,.3)); }
+#map circle { fill: #1f4466; transition: fill .4s, r .4s; }
+#map circle.on { fill: #c98bff; r: 2.6; }
+.stat { font-size: 18px; } .stat b { font-size: 30px; color: #c98bff; }
+
+.ticker { position: fixed; left: 0; right: 0; bottom: 0; height: 34px; display: flex; align-items: center; overflow: hidden; background: rgba(120,220,255,.12); border-top: 1px solid rgba(120,220,255,.4); white-space: nowrap; font-weight: 700; color: #ffe066; }
+.ticker span { padding-left: 100%; animation: tick 30s linear infinite; }
+@keyframes tick { to { transform: translateX(-100%); } }
+
+.tux-reporter { position: fixed; left: 20px; bottom: 50px; display: flex; align-items: flex-end; gap: 8px; max-width: 520px; z-index: 5; animation: guide-pop .4s cubic-bezier(.2,1.4,.4,1); }
+.tux-reporter .tux-sprite { width: 90px; height: 90px; flex-shrink: 0; }
+.tux-reporter .cartel { margin-bottom: 20px; }
+.tux-reporter .next-btn { margin-top: 8px; }

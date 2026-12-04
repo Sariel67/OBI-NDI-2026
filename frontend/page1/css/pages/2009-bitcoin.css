@@ -1,0 +1,94 @@
+  * { box-sizing: border-box; }
+  :root { --sprite: url("../../assets/img/tux-sprite.png"); }
+  body { margin: 0; background: #5b5f66; font-family: Tahoma, Verdana, sans-serif; color: #111; }
+
+  /* ---------- fenêtre de lecteur PDF façon 2008 ---------- */
+  .viewer { max-width: 980px; margin: 14px auto; background: #c9ccd1; border: 1px solid #333; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+  .titlebar { display: flex; justify-content: space-between; align-items: center; padding: 4px 8px; color: #fff; font-weight: bold; font-size: 13px;
+    background: linear-gradient(#5d8ad6, #2556b4 50%, #1d47a0); }
+  .titlebar .btns span { display: inline-block; width: 18px; height: 16px; margin-left: 2px; border-radius: 3px; background: linear-gradient(#e9eef7, #b6c3dc); border: 1px solid #1d3d7a; color: #000; font-size: 10px; text-align: center; line-height: 14px; }
+  .titlebar .btns span:last-child { background: linear-gradient(#f29a8a, #c7381f); color: #fff; }
+  .toolbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 5px 8px; font-size: 12px; background: linear-gradient(#f3f3f3, #d6d8dc); border-bottom: 1px solid #888; }
+  .tb { border: 1px solid #8b8f96; border-radius: 3px; background: linear-gradient(#fff, #dcdfe4); padding: 3px 9px; font: inherit; cursor: pointer; text-decoration: none; color: #111; }
+  .tb:hover { background: linear-gradient(#fff6d6, #ffd76a); }
+  .tb.orange { background: linear-gradient(#ffc06a, #f7931a); border-color: #b0640a; color: #000; font-weight: bold; }
+  .sep { width: 1px; height: 20px; background: #999; margin: 0 4px; }
+  .zoom { margin-left: auto; color: #444; }
+
+  .layout { display: grid; grid-template-columns: 200px 1fr; min-height: 70vh; }
+  @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } .side { display: none; } }
+  .side { background: #e9ebee; border-right: 1px solid #999; padding: 8px; font-size: 12px; }
+  .side h4 { margin: 4px 0 6px; font-size: 12px; color: #333; }
+  .side a { display: block; padding: 3px 4px; color: #123c8c; text-decoration: none; border-radius: 3px; }
+  .side a:hover { background: #cfe0ff; }
+  .side .thumb { margin-top: 10px; padding: 8px; background: #fff; border: 1px solid #aaa; box-shadow: 1px 1px 3px rgba(0,0,0,.3); text-align: center; font: 10px Georgia, serif; color: #555; }
+  .pages { background: #7a7e85; padding: 18px; overflow: auto; }
+
+  /* ---------- la « page » du papier ---------- */
+  .paper {
+    max-width: 680px; margin: 0 auto 18px; background: #fff; padding: 46px 54px; box-shadow: 0 2px 10px rgba(0,0,0,.5);
+    font: 15px/1.55 "Times New Roman", Times, "Liberation Serif", serif;
+  }
+  .paper h1 { font-size: 24px; text-align: center; margin: 0 0 6px; }
+  .paper .author { text-align: center; margin: 0; }
+  .paper .meta { text-align: center; font-size: 13px; color: #555; margin: 2px 0 20px; }
+  .paper h2 { font-size: 17px; margin: 22px 0 6px; }
+  .paper .note { font: 12px Tahoma, sans-serif; background: #fff8df; border: 1px solid #e6cf7a; padding: 8px 10px; margin-bottom: 18px; }
+  .paper .abstract { margin: 0 30px 10px; font-size: 14px; text-align: justify; }
+  .paper p { text-align: justify; margin: 0 0 8px; }
+  .paper .figure { margin: 10px 0 12px; display: flex; align-items: center; justify-content: center; gap: 6px; font: 11px Tahoma, sans-serif; flex-wrap: wrap; }
+  .paper .blk { border: 1.5px solid #000; padding: 6px 8px; min-width: 92px; text-align: center; background: #fafafa; }
+  .paper .arrow { font-size: 18px; }
+
+  /* timeline */
+  .timeline { list-style: none; margin: 8px 0 0; padding: 0 0 0 16px; border-left: 3px solid #f7931a; font: 13px Tahoma, sans-serif; }
+  .timeline li { position: relative; margin: 0 0 10px 8px; }
+  .timeline li::before { content: ""; position: absolute; left: -19px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: #f7931a; border: 2px solid #fff; box-shadow: 0 0 0 1px #f7931a; }
+  .timeline b { display: block; color: #a85b00; }
+  .headline { font: italic 13px Georgia, serif; background: #f4f1e8; border-left: 3px solid #999; padding: 4px 8px; display: inline-block; margin-top: 3px; }
+
+  /* démo de minage */
+  .miner { font: 13px Tahoma, sans-serif; border: 1px solid #b0640a; background: linear-gradient(#fff9ef, #fff1d9); padding: 12px; border-radius: 4px; }
+  .miner label { font-weight: bold; }
+  .miner input[type=text] { width: 100%; padding: 5px; font: 13px monospace; border: 1px solid #999; margin: 4px 0 8px; }
+  .miner .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .hash { font: 12px/1.4 monospace; word-break: break-all; background: #111; color: #9f9; padding: 6px 8px; margin-top: 8px; border-radius: 3px; min-height: 2.8em; }
+  .hash .z { color: #ffb74a; font-weight: bold; }
+  .stats { margin-top: 6px; color: #444; }
+  .tux-miner { width: 48px; height: 48px; image-rendering: pixelated; background: var(--sprite) no-repeat 0 0 / 600% 500%; }
+
+  /* mini-chaîne */
+  .chain { display: flex; gap: 6px; align-items: stretch; flex-wrap: wrap; margin-top: 8px; }
+  .cblock { flex: 1 1 150px; border: 2px solid #3a9a3a; background: #f2fff2; padding: 6px; font: 11px Tahoma, sans-serif; border-radius: 4px; }
+  .cblock.bad { border-color: #c33; background: #fff0f0; }
+  .cblock input { width: 100%; font: 11px monospace; padding: 3px; border: 1px solid #aaa; margin: 3px 0; }
+  .cblock code { display: block; font-size: 10px; word-break: break-all; color: #555; }
+  .cblock .ok { font-weight: bold; }
+
+  .statusbar { padding: 3px 8px; font-size: 11px; background: #e3e5e8; border-top: 1px solid #999; display: flex; justify-content: space-between; }
+
+  /* ---------- Tux jouable ---------- */
+  #tux { position: absolute; top: 0; left: 0; width: 56px; height: 56px; z-index: 50; pointer-events: none; will-change: transform; }
+  #tux .shadow { position: absolute; left: 24%; right: 24%; bottom: 7%; height: 10%; background: radial-gradient(ellipse, rgba(0,0,0,.45), transparent 70%); }
+  #tux .sprite { position: absolute; inset: 0; image-rendering: pixelated; background: var(--sprite) no-repeat 0 0 / 600% 500%; }
+  .w { display: inline-block; transition: transform .25s cubic-bezier(.2,1.6,.4,1), color .25s; }
+  .w.kicked { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); color: #f7931a; transition: transform .3s ease-out, color .1s; }
+  .bump { animation: bump .28s ease-out; }
+  @keyframes bump { 40% { transform: translateY(-7px); } }
+  .squish { animation: squish .3s ease-out; }
+  @keyframes squish { 35% { transform: translateY(3px) scaleY(.98); } 70% { transform: translateY(-1px); } }
+  .particle { position: absolute; z-index: 60; pointer-events: none; color: #f7931a; font: bold 14px Tahoma, sans-serif; text-shadow: 0 0 3px #fff; animation: rise .8s ease-out forwards; }
+  @keyframes rise { to { transform: translate(var(--px), -36px) scale(.6); opacity: 0; } }
+  .bubble { position: absolute; z-index: 61; pointer-events: none; background: #fffbe8; border: 1px solid #b0640a; border-radius: 6px; color: #5a3200; font: bold 11px Tahoma, sans-serif; padding: 2px 6px; white-space: nowrap; animation: rise 1.4s ease-out forwards; --px: 0px; }
+  .lift { position: absolute; left: 0; top: 0; height: 14px; z-index: 45; pointer-events: none; border-radius: 3px;
+    background: linear-gradient(#ffc06a, #f7931a 60%, #b0640a); box-shadow: 0 2px 4px rgba(0,0,0,.5);
+    color: #5a3200; font: bold 9px/14px Tahoma, sans-serif; text-align: center; }
+  .lift-rail { position: absolute; left: 0; top: 0; width: 2px; z-index: 44; pointer-events: none; background: repeating-linear-gradient(#f7931a 0 6px, transparent 6px 12px); opacity: .7; }
+  .hint { position: fixed; left: 10px; bottom: 10px; z-index: 70; background: rgba(255,255,255,.95); border: 1px solid #b0640a; border-radius: 4px; padding: 5px 8px; font: 11px/1.7 Tahoma, sans-serif; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+  .hint kbd { display: inline-block; min-width: 16px; text-align: center; border: 1px solid #8b8f96; border-bottom-width: 2px; border-radius: 3px; background: linear-gradient(#fff, #dcdfe4); font: bold 10px monospace; padding: 0 3px; }
+  .hint kbd.on { background: linear-gradient(#ffc06a, #f7931a); }
+
+  /* lien vers la salle suivante */
+  .next-room { margin-top: 26px; padding: 14px; text-align: center; border: 2px dashed #b0640a; border-radius: 6px; background: #fff8ec; font: 14px Tahoma, sans-serif; }
+  .next-room p { text-align: center; margin: 0 0 10px; }
+  .next-room .tb { display: inline-block; font-size: 15px; padding: 8px 16px; }

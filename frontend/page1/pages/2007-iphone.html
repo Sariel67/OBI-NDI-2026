@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr" data-root="../">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TuxPhone · iPhone 2007 & Android 2008</title>
+<link rel="stylesheet" href="../css/common.css">
+<link rel="stylesheet" href="../css/pages/2007-iphone.css">
+<script src="../js/common/timeline.js"></script>
+<script src="../js/common/transitions.js"></script>
+<script src="../js/common/music.js"></script>
+<script src="../js/common/guide.js" defer></script>
+<script src="../js/pages/2007-iphone.js" defer></script>
+</head>
+<body data-page="2007-iphone">
+<div class="stage" id="stage">
+<div class="world" id="world">
+  <div class="phone">
+    <div class="earpiece"></div>
+    <div class="screen" id="screen">
+      <div class="status">
+        <span class="left"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span> TuxTel</span>
+        <span id="statusTime">--:--</span>
+        <span class="battery"><i></i></span>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="dock"><div class="dock-row" id="dock"></div></div>
+
+
+      <div class="app" id="app">
+        <div class="app-bar"><button class="app-back" id="appBack">Accueil</button><span id="appTitle"></span></div>
+        <div class="app-body" id="appBody"></div>
+      </div>
+    </div>
+    <button class="home" id="homeBtn" aria-label="Bouton principal"></button>
+  </div>
+
+    <div class="gap-sign">saute !<b>➜</b></div>
+
+    <div class="droid" id="droid">
+      <div class="droid-body">
+        <div class="droid-earpiece"></div>
+        <div class="droid-brand">TUXDROID</div>
+        <div class="droid-screen" id="dscreen">
+          <div class="d-status">
+            <span>✉</span>
+            <span class="r">3G <span class="bars"><i></i><i></i><i></i><i></i><i></i></span><span class="d-batt"><i></i></span><span id="dTime">--:--</span></span>
+          </div>
+          <div class="d-clock" id="dClock">
+            <div class="d-face"><i class="h"></i><i class="m"></i><i class="sec"></i></div>
+            <div class="d-date" id="dDate"></div>
+          </div>
+          <div class="d-search" id="dSearch"><span>Rechercher…</span><b><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M10 10l4.5 4.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></b></div>
+          <div class="d-grid" id="dGrid"></div>
+          <div class="d-tray" id="dTray" title="Toutes les applis"></div>
+          <div class="d-appview" id="dApp"><div class="d-title" id="dTitle"></div><div class="d-body" id="dBody"></div></div>
+        </div>
+        <div class="d-keys">
+          <button class="d-hw call" data-hw="call">☎</button>
+          <button class="d-hw" data-hw="home">⌂</button>
+          <div class="d-ball"></div>
+          <button class="d-hw" data-hw="back">↶</button>
+          <button class="d-hw end" data-hw="end">☎</button>
+        </div>
+      </div>
+      <div class="droid-kb" id="kb"></div>
+    </div>
+
+  <div id="tux"><div class="shadow"></div><div class="sprite"></div></div>
+</div>
+</div>
+</body>
+</html>

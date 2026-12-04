@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr" data-root="../">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humanity 2.0 · 2031 (fiction)</title>
+<link rel="stylesheet" href="../css/common.css">
+<link rel="stylesheet" href="../css/pages/2031-humanity.css">
+<script src="../js/common/timeline.js"></script>
+<script src="../js/common/transitions.js"></script>
+<script src="../js/common/music.js"></script>
+<script src="../js/common/guide.js" defer></script>
+<script src="../js/pages/2031-humanity.js" defer></script>
+</head>
+<body data-page="2031-humanity" data-guide-corner>
+<div class="fiction-banner">🔮 Fiction · scénario imaginé</div>
+
+<header class="h2-head">
+  <div class="logo">HUMANITY <b>2.0</b></div>
+  <p>Le portail de l'emploi officiel · propulsé par Omnia · <span id="clock">06/09/2031</span></p>
+</header>
+
+<main class="board">
+  <section class="jobs">
+    <div class="jobs-top">
+      <h1>Offres d'emploi</h1>
+      <div class="meter"><span>Emplois de bureau automatisés</span><b id="auto">0 %</b></div>
+    </div>
+    <ul id="list" class="list"></ul>
+  </section>
+
+  <aside class="side">
+    <div class="profile">
+      <div class="avatar">🙂</div>
+      <div><b>Ton profil</b><br><small>Humain · version 1.0</small></div>
+    </div>
+    <div class="tux-card" id="tuxCard" hidden>
+      <span class="tux-sprite cheer"></span>
+      <div class="cartel"><span id="tuxText"></span>
+        <button class="next-btn" id="next" hidden>▶ 2037</button>
+      </div>
+    </div>
+    <div class="inbox">
+      <h2>📨 Réponses <span id="count">0</span></h2>
+      <div id="replies"><p class="empty">Postule à une offre pour voir…</p></div>
+    </div>
+  </aside>
+</main>
+</body>
+</html>

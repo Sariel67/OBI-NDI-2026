@@ -1,153 +1,19 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-root="">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MySpace.com | Tux_LeManchot</title>
-<script>
-  if (new URLSearchParams(location.search).get('from') === 'phone') {
-    document.documentElement.classList.add('app-opening');
-    addEventListener('DOMContentLoaded', () => requestAnimationFrame(() => requestAnimationFrame(() => {
-      document.documentElement.classList.add('app-opened');
-      document.documentElement.classList.remove('app-opening');
-      history.replaceState(null, '', location.pathname);
-    })));
-  }
-</script>
-<style>
-  @font-face {
-    font-family: "UnifrakturMaguntia";
-    src: url("assets/UnifrakturMaguntia-Regular.woff2") format("woff2");
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-  }
-
-  * { box-sizing: border-box; }
-  :root { --pink: #ff2fa0; --pink2: #ff8ad0; --dark: #0b0008; }
-  body {
-    margin: 0;
-    font-family: Verdana, Tahoma, sans-serif, "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji";
-    font-size: 12px;
-    color: #ffe3f3;
-    /* motif panthère rose sur fond noir */
-    background-color: var(--dark);
-    background-image:
-      radial-gradient(ellipse 9px 6px at 20px 18px, var(--dark) 45%, var(--pink) 50% 70%, transparent 72%),
-      radial-gradient(ellipse 7px 9px at 58px 44px, var(--dark) 45%, #c2187a 50% 70%, transparent 72%),
-      radial-gradient(ellipse 8px 6px at 36px 66px, var(--dark) 45%, var(--pink) 50% 70%, transparent 72%),
-      radial-gradient(ellipse 6px 8px at 70px 10px, var(--dark) 45%, #c2187a 50% 70%, transparent 72%);
-    background-size: 80px 80px;
-    cursor: crosshair;
-  }
-
-  .window { max-width: 760px; margin: 12px auto; border: 2px solid #c9a; box-shadow: 0 0 18px var(--pink); background: #2a0a1e; }
-  .titlebar { background: linear-gradient(90deg, #000, var(--pink), #000); font-weight: bold; padding: 3px 6px; display: flex; justify-content: space-between; }
-  .titlebar .btns span { display: inline-block; width: 15px; height: 13px; background: #000; border: 1px solid var(--pink2); margin-left: 2px; font-size: 9px; text-align: center; line-height: 11px; }
-  .addr { display: flex; gap: 4px; padding: 3px; }
-  .addr input { flex: 1; font-family: monospace; font-size: 11px; background: #000; color: var(--pink2); border: 1px solid var(--pink); padding: 2px 4px; }
-  .addr button { background: #000; color: var(--pink2); border: 1px solid var(--pink); }
-
-  .page { background: rgba(0,0,0,.88); }
-  .topbar { display: flex; justify-content: space-between; padding: 6px 10px; font-weight: bold; border-bottom: 1px solid var(--pink); }
-  .topbar a { color: var(--pink2); margin-left: 8px; text-decoration: none; }
-  .nav { text-align: center; padding: 4px; font-size: 11px; background: #1a0012; }
-  .nav a { color: #fff; text-decoration: none; }
-  .nav a:hover { color: var(--pink); }
-  marquee { background: var(--pink); color: #000; font-weight: bold; padding: 2px 0; font-size: 11px; }
-
-  .content { display: grid; grid-template-columns: 260px 1fr; gap: 12px; padding: 12px; }
-  @media (max-width: 640px) { .content { grid-template-columns: 1fr; } }
-
-  h1.name {
-    margin: 0 0 6px; font-family: "UnifrakturMaguntia", "Old English Text MT", Georgia, serif;
-    font-size: 30px; font-weight: normal; color: #fff;
-    animation: glow 1.6s ease-in-out infinite alternate;
-  }
-  @keyframes glow { from { text-shadow: 0 0 4px var(--pink); } to { text-shadow: 0 0 14px var(--pink), 0 0 24px #c2187a; } }
-
-  .box { border: 2px solid var(--pink); background: linear-gradient(160deg, rgba(255,47,160,.18), rgba(0,0,0,.85)); padding: 8px; margin-bottom: 10px; }
-  .box-title { background: linear-gradient(90deg, #000, var(--pink)); color: #fff; font-weight: bold; padding: 3px 6px; margin: -8px -8px 8px; }
-  .box-title::before { content: "✝ "; }
-
-  .profile { display: flex; gap: 8px; }
-  .pic { width: 110px; height: 150px; flex-shrink: 0; border: 3px double var(--pink2); background: #000; position: relative; overflow: hidden; }
-  .pic img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.1) saturate(.8); }
-  .pic .penguin-placeholder { display: grid; width: 100%; height: 100%; place-items: center; font-size: 70px; }
-  .pic::before { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(255,47,160,.45)); }
-  .pic::after { content: "♥"; position: absolute; top: 3px; right: 6px; color: var(--pink); font-size: 18px; animation: twinkle 1s infinite; }
-  @keyframes twinkle { 50% { opacity: .2; } }
-  .details { line-height: 1.4; }
-  .details .quote { font-style: italic; color: var(--pink2); margin-bottom: 6px; }
-  .blink { animation: blink 1s steps(1) infinite; color: #ff5fc0; }
-  @keyframes blink { 50% { opacity: 0; } }
-
-  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-  .contact a, .content a { color: var(--pink2); text-decoration: none; font-size: 11px; }
-  .contact a:hover { text-decoration: underline; }
-
-  .table-info { width: 100%; border-collapse: collapse; }
-  .table-info td { padding: 2px 4px; vertical-align: top; }
-  .table-info td:first-child { color: var(--pink); font-weight: bold; white-space: nowrap; }
-
-  .network { text-align: center; font-size: 15px; font-weight: bold; padding: 8px; border: 2px solid #fff; background: linear-gradient(90deg, #000, var(--pink), #000); margin-bottom: 10px; }
-
-  .player { display: flex; align-items: center; gap: 8px; background: #000; border: 1px solid var(--pink); padding: 4px; font-family: monospace; font-size: 11px; }
-  .player button { background: #000; color: var(--pink); border: 1px solid var(--pink); cursor: pointer; }
-  .bar { flex: 1; height: 6px; background: #333; position: relative; }
-  .bar span { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--pink); }
-
-  .blog p { margin: 3px 0; }
-  .about p { margin: 0 0 6px; line-height: 1.45; }
-  .about b { color: var(--pink); }
-
-  .top8 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; text-align: center; }
-  .friend { background: #000; border: 1px solid var(--pink); padding: 4px 2px; font-size: 10px; }
-  .friend .av { font-size: 24px; display: block; }
-
-  .comment { display: grid; grid-template-columns: 36px 1fr; gap: 6px; border-top: 1px dashed var(--pink); padding: 5px 0; }
-  .comment .av { font-size: 24px; text-align: center; }
-  .comment b { color: var(--pink); }
-  .comment small { color: #a88; }
-
-  .footer { text-align: center; font-family: monospace; font-size: 10px; padding: 6px 0 10px; color: #b88; }
-  .footer span.n { background: #000; color: var(--pink); border: 1px solid var(--pink); padding: 1px 3px; }
-
-  .sparkle { position: fixed; pointer-events: none; font-size: 13px; color: var(--pink); animation: fall 1s linear forwards; }
-  @keyframes fall { to { transform: translateY(30px); opacity: 0; } }
-
-  /* ---------- Tux jouable ---------- */
-  #tux { position: absolute; top: 0; left: 0; width: 64px; height: 64px; z-index: 50; pointer-events: none; will-change: transform; }
-  #tux .shadow { position: absolute; left: 24%; right: 24%; bottom: 7%; height: 10%; background: radial-gradient(ellipse, rgba(255,47,160,.55), transparent 70%); }
-  #tux .sprite {
-    position: absolute; inset: 0; image-rendering: pixelated;
-    background: url("assets/tux-sprite.webp") no-repeat 0 0 / 600% 500%;
-    filter: drop-shadow(0 0 3px rgba(255,47,160,.8));
-  }
-  .w { display: inline-block; transition: transform .25s cubic-bezier(.2,1.6,.4,1), color .25s; }
-  .w.kicked { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); color: var(--pink); transition: transform .3s ease-out, color .1s; }
-  .bump { animation: bump .28s ease-out; }
-  @keyframes bump { 40% { transform: translateY(-7px); } }
-  .squish { animation: squish .3s ease-out; }
-  @keyframes squish { 35% { transform: translateY(3px) scaleY(.97); } 70% { transform: translateY(-1px); } }
-  .particle { position: absolute; z-index: 60; pointer-events: none; color: var(--pink); font-size: 14px; text-shadow: 0 0 4px #000; animation: rise .8s ease-out forwards; }
-  @keyframes rise { to { transform: translate(var(--px), -36px) scale(.6); opacity: 0; } }
-  .bubble { position: absolute; z-index: 61; pointer-events: none; background: #000; border: 1px solid var(--pink); color: var(--pink2); font-size: 10px; padding: 2px 5px; white-space: nowrap; animation: rise 1.2s ease-out forwards; --px: 0px; }
-  /* sortie de l'appli → écran d'accueil du TuxPhone */
-  .exit-door { position: absolute; right: 6px; bottom: 6px; z-index: 40; padding: 4px 8px; font-size: 11px; font-weight: bold; color: #000; text-decoration: none;
-    background: var(--pink); border: 1px solid #fff; animation: pulse 1.2s ease-in-out infinite alternate; }
-  @keyframes pulse { to { box-shadow: 0 0 12px var(--pink), 0 0 2px #fff; } }
-  .page { position: relative; }
-  html.app-closing body { transform: scale(.08); opacity: 0; transition: transform .4s cubic-bezier(.5,0,.8,.4), opacity .4s; transform-origin: 18% 16%; }
-  html.app-opening body { transform: scale(.08); opacity: 0; transform-origin: 18% 16%; }
-  html.app-opened body { transition: transform .4s cubic-bezier(.3,.7,.3,1), opacity .3s; }
-  .hint { position: fixed; left: 10px; bottom: 10px; z-index: 70; background: rgba(0,0,0,.85); border: 1px solid var(--pink); padding: 5px 8px; font-size: 10px; line-height: 1.6; }
-  .hint kbd { display: inline-block; min-width: 16px; text-align: center; border: 1px solid var(--pink); border-bottom-width: 2px; background: #1a0012; color: #fff; font: bold 10px monospace; padding: 0 3px; }
-  .hint kbd.on { background: var(--pink); color: #000; }
-</style>
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/pages/2006-myspace.css">
+<script src="js/common/timeline.js"></script>
+<script src="js/common/transitions.js"></script>
+<script src="js/common/music.js"></script>
+<script src="js/common/guide.js" defer></script>
+<script src="js/pages/2006-myspace.js"></script>
+<script src="js/common/tux-platformer.js" defer></script>
 </head>
-<body>
-
+<body data-page="2006-myspace">
 <div class="window">
   <div class="titlebar">
     <span>🖤 Panther Explorer</span>
@@ -166,7 +32,7 @@
     <div class="nav">
       <a href="#">Home</a> | <a href="#">My Fwiends</a> | <a href="#">All Fwiends</a> | <a href="#">Random</a> | <a href="#">Online</a> | <a href="#">Music</a> | <a href="#">Blog</a> | <a href="#">Search</a>
     </div>
-    <marquee scrollamount="5">✝ bienvenue dans mes ténèbres roses ✝ sudo laisse-un-com ✝ 100% open source, 0% drama ✝ ajoute-moi en fwiend 🖤</marquee>
+    <marquee scrollamount="5">✝ bienvenue dans mes ténèbres roses ✝ sudo laisse-un-com ✝ 100% open source, 0% drama ✝ ajoute-moi en fwiend 🖤 ✝ MySpace 2006 forever ✝</marquee>
 
     <div class="content">
       <!-- gauche -->
@@ -178,7 +44,7 @@
             <div class="pic">
               <img src="assets/Emperor_penguin.webp"
                    alt="Photo d'un manchot empereur"
-                   title="Photo : Michael Van Woert / NOAA, domaine public (Wikimedia Commons)"
+                   title="Photo : Michael Van Woert / NOAA (domaine public)"
                    onerror="this.replaceWith(Object.assign(document.createElement('div'),{textContent:'🐧',style:'font-size:70px;text-align:center;line-height:150px'}))">
             </div>
             <div class="details">
@@ -187,7 +53,7 @@
               35 ans<br>
               Banquise, Antarctique<br><br>
               <span class="blink">● Online Now!</span><br><br>
-              <small>Last Login:<br>04/12/2026</small>
+              <small>Last Login:<br>04/12/2006</small>
             </div>
           </div>
         </div>
@@ -212,6 +78,7 @@
             <tr><td>Musique :</td><td>chiptune, darkwave, ventilos</td></tr>
             <tr><td>Régime :</td><td>poisson 🐟</td></tr>
             <tr><td>Métier :</td><td>mascotte à plein temps</td></tr>
+            <tr><td>Membre depuis :</td><td>2006 (la grande époque)</td></tr>
           </table>
         </div>
 
@@ -261,18 +128,18 @@
           <div class="box-title">Friends Comments</div>
           <div class="comment">
             <div class="av">🐃</div>
-            <div><b>Gnou</b> <small>03/12 23:51</small><br>trop stylé le nouveau look 🖤 (c'est GNU/Tux au fait)</div>
+            <div><b>Gnou</b> <small>03/12/2006 23:51</small><br>trop stylé le nouveau look 🖤 (c'est GNU/Tux au fait)</div>
           </div>
           <div class="comment">
             <div class="av">😈</div>
-            <div><b>Petit Démon</b> <small>01/12 16:04</small><br>cousin !!! enfin quelqu'un qui assume le côté obscur ✝</div>
+            <div><b>Petit Démon</b> <small>01/12/2006 16:04</small><br>cousin !!! enfin quelqu'un qui assume le côté obscur ✝</div>
           </div>
         </div>
       </div>
     </div>
 
     <div class="footer">
-      <a class="exit-door" href="page2.html?from=myspace" id="exitDoor">⏏ quitter l'app ▸</a>
+      <a class="exit-door" href="pages/2007-iphone.html?from=myspace" id="exitDoor">⏏ quitter l'app ▸</a>
       Visiteurs : <span class="n">001991</span> · photo : M. Van Woert / NOAA (domaine public)
     </div>
   </div>
@@ -284,312 +151,5 @@
   <kbd data-k="jump">Espace</kbd> sauter (×2 en l'air) ·
   <kbd data-k="down">S</kbd> descendre
 </div>
-
-<script>
-  const s = ["✝", "♥", "✦", "☾", "🖤"];
-  let last = 0;
-  document.addEventListener("mousemove", e => {
-    const now = Date.now();
-    if (now - last < 70) return;
-    last = now;
-    const el = document.createElement("span");
-    el.className = "sparkle";
-    el.textContent = s[Math.floor(Math.random() * s.length)];
-    el.style.left = e.clientX + "px";
-    el.style.top = e.clientY + "px";
-    document.body.appendChild(el);
-    setTimeout(() => el.remove(), 1000);
-  });
-
-  let playing = false, t = 0, timer;
-  const btn = document.getElementById("play"), prog = document.getElementById("prog"), time = document.getElementById("time");
-  btn.onclick = () => {
-    playing = !playing;
-    btn.textContent = playing ? "❚❚" : "▶";
-    if (playing) {
-      timer = setInterval(() => {
-        t = (t + 1) % 180;
-        prog.style.width = (t / 180 * 100) + "%";
-        time.textContent = Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
-      }, 1000);
-    } else clearInterval(timer);
-  };
-</script>
-<script>
-'use strict';
-(() => {
-  const SIZE = 64;
-  // boîte de collision dans la case 64×64 du sprite
-  const HB = { l: 20, r: 44, top: 10, feet: 58 };
-  const GRAVITY = 1900, JUMP = 640, AIR_JUMP = 640, SPEED = 230;
-
-  const tux = document.getElementById('tux');
-  const sprite = tux.querySelector('.sprite');
-  const shadow = tux.querySelector('.shadow');
-  const world = document.querySelector('.window');
-  const caps = {};
-  document.querySelectorAll('.hint kbd').forEach(k => caps[k.dataset.k] = k);
-
-  // ---------- touches ----------
-  const KEYMAP = {
-    q: 'left', a: 'left', arrowleft: 'left',
-    d: 'right', arrowright: 'right',
-    ' ': 'jump', z: 'jump', w: 'jump', arrowup: 'jump',
-    s: 'down', arrowdown: 'down',
-  };
-  const held = new Set();
-  let jumpQueued = false;
-  addEventListener('keydown', e => {
-    const k = KEYMAP[e.key.toLowerCase()];
-    if (!k || e.ctrlKey || e.metaKey || e.altKey) return;
-    e.preventDefault();
-    if (k === 'jump' && !held.has('jump')) jumpQueued = true;
-    if (k === 'down' && !held.has('down')) dropQueued = true;
-    held.add(k); caps[k]?.classList.add('on');
-  });
-  addEventListener('keyup', e => {
-    const k = KEYMAP[e.key.toLowerCase()];
-    if (!k) return;
-    e.preventDefault();
-    held.delete(k); caps[k]?.classList.remove('on');
-  });
-  addEventListener('blur', () => { held.clear(); Object.values(caps).forEach(c => c.classList.remove('on')); });
-
-  // ---------- mots du texte : chacun devient un <span class="w"> ----------
-  const TEXT_ZONES = '.content h1.name, .details, .contact, .table-info, .network, .player > span:first-of-type, .blog p, .about p, .friend, .comment > div:last-child, .footer';
-  document.querySelectorAll(TEXT_ZONES).forEach(zone => {
-    const walker = document.createTreeWalker(zone, NodeFilter.SHOW_TEXT);
-    const nodes = [];
-    while (walker.nextNode()) if (walker.currentNode.textContent.trim()) nodes.push(walker.currentNode);
-    nodes.forEach(node => {
-      const frag = document.createDocumentFragment();
-      node.textContent.split(/(\s+)/).forEach(part => {
-        if (!part) return;
-        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-        const span = document.createElement('span');
-        span.className = 'w';
-        span.textContent = part;
-        frag.appendChild(span);
-      });
-      node.replaceWith(frag);
-    });
-  });
-
-  // ---------- géométrie mise en cache (coordonnées du document) ----------
-  const PLATFORM_SEL = '.topbar, .nav, h1.name, .box, .network, .pic, .player, .friend, .comment, .footer';
-  let platforms = [], words = [], bounds;
-  const docRect = el => {
-    const r = el.getBoundingClientRect();
-    return { l: r.left + scrollX, r: r.right + scrollX, t: r.top + scrollY, b: r.bottom + scrollY };
-  };
-  function measure() {
-    platforms = [...document.querySelectorAll(PLATFORM_SEL)].map(el => ({ el, ...docRect(el) }));
-    words = [...document.querySelectorAll('.w')].map(el => {
-      const old = words.find?.(w => w.el === el);
-      if (old && old.kicked) return old;
-      return { el, ...docRect(el), kicked: false, touching: old?.touching ?? false, returnAt: 0 };
-    });
-    const w = docRect(world);
-    bounds = { l: w.l, r: w.r, t: w.t, floor: w.b };
-  }
-
-  // ---------- effets ----------
-  function replay(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
-  function particles(x, y, n = 4, chars = '♥✦✝') {
-    for (let i = 0; i < n; i++) {
-      const p = document.createElement('span');
-      p.className = 'particle';
-      p.textContent = chars[Math.floor(Math.random() * chars.length)];
-      p.style.left = x + (Math.random() * 20 - 10) + 'px';
-      p.style.top = y + 'px';
-      p.style.setProperty('--px', (Math.random() * 40 - 20) + 'px');
-      document.body.appendChild(p);
-      setTimeout(() => p.remove(), 800);
-    }
-  }
-  function bubble(x, y, text) {
-    const b = document.createElement('span');
-    b.className = 'bubble';
-    b.textContent = text;
-    b.style.left = x + 'px';
-    b.style.top = y + 'px';
-    document.body.appendChild(b);
-    setTimeout(() => b.remove(), 1200);
-  }
-  const FRIEND_LINES = ['♥ fwiend !', 'trop bien !', 'XD', 'thx for the add !', '🖤'];
-
-  function onLand(p, impact) {
-    if (impact < 250) return;
-    const el = p.el;
-    if (!el) return;
-    if (el.matches('.friend')) {
-      replay(el, 'bump');
-      bubble(x + 10, p.t - 26, FRIEND_LINES[Math.floor(Math.random() * FRIEND_LINES.length)]);
-    } else if (el.matches('.box, .network, .pic, .player, .comment')) {
-      replay(el, 'squish');
-    }
-    if (impact > 500) particles(x + SIZE / 2, p.t - 6, 3, '✦');
-  }
-  function onBonk(p) {
-    replay(p.el, 'bump');
-    particles(x + SIZE / 2, p.b - 4, 5);
-    if (p.el.matches('.pic')) bubble(x, p.b - 30, 'aïe ma photo !');
-  }
-
-  // ---------- état de Tux ----------
-  let x, y, vx = 0, vy = 0, ground = null, facing = 'right';
-  let airJumps = 0, dropQueued = false, dropUntil = 0, ignored = null;
-  let anim = 0, landTimer = 0, lastBonk = new Map();
-  function spawn() {
-    const h = docRect(document.querySelector('h1.name'));
-    x = h.l + 10; y = h.t - HB.feet - 40; vx = vy = 0; ground = null;
-  }
-
-  // ---------- boucle ----------
-  let last;
-  function step(ts) {
-    const dt = last === undefined ? 0 : Math.min((ts - last) / 1000, 1 / 30);
-    last = ts;
-    const now = performance.now();
-
-    const dir = (held.has('right') ? 1 : 0) - (held.has('left') ? 1 : 0);
-    vx = dir * SPEED;
-    if (dir) facing = dir > 0 ? 'right' : 'left';
-
-    if (jumpQueued && ground) { vy = -JUMP; ground = null; airJumps = 1; }
-    else if (jumpQueued && !ground && airJumps > 0) { vy = -AIR_JUMP; airJumps--; particles(x + SIZE / 2, y + HB.feet, 3, '✦'); }
-    jumpQueued = false;
-    if (dropQueued && ground && ground.el !== null) {
-      ignored = ground; dropUntil = now + 250; ground = null; vy = 60;
-    }
-    dropQueued = false;
-
-    const prevFeet = y + HB.feet, prevHead = y + HB.top;
-    x += vx * dt;
-    x = Math.min(Math.max(x, bounds.l - HB.l), bounds.r - HB.r);
-
-    if (ground) {
-      // toujours sur la plateforme ?
-      if (x + HB.r < ground.l || x + HB.l > ground.r) ground = null;
-      else y = ground.t - HB.feet;
-    }
-    if (!ground) {
-      vy += GRAVITY * dt;
-      y += vy * dt;
-      const feet = y + HB.feet, head = y + HB.top;
-      const hl = x + HB.l, hr = x + HB.r;
-      // atterrissage (plateformes traversables par le dessous)
-      if (vy >= 0) {
-        let best = null;
-        for (const p of platforms) {
-          if (p === ignored && now < dropUntil) continue;
-          if (hr <= p.l || hl >= p.r) continue;
-          if (prevFeet <= p.t + 1 && feet >= p.t && (!best || p.t < best.t)) best = p;
-        }
-        if (!best && feet >= bounds.floor) best = { el: null, l: bounds.l, r: bounds.r, t: bounds.floor };
-        if (best) { onLand(best, vy); y = best.t - HB.feet; vy = 0; ground = best; landTimer = 110; }
-      } else {
-        // coup de tête sous un encadré
-        for (const p of platforms) {
-          if (hr <= p.l || hl >= p.r) continue;
-          if (prevHead >= p.b && head < p.b && now - (lastBonk.get(p.el) || 0) > 300) {
-            lastBonk.set(p.el, now); onBonk(p);
-          }
-        }
-      }
-    }
-    if (y + HB.top < bounds.t) { y = bounds.t - HB.top; if (vy < 0) vy = 0; }
-    if (!exiting && y + HB.feet >= bounds.floor - 34 && x + HB.r >= bounds.r - 6) exitApp();
-    if (y > bounds.floor + 400) spawn();
-
-    // mots percutés : un mot éjecté reste en l'air tant que Tux est dessus,
-    // revient seulement quand Tux est parti, et ne peut être re-poussé
-    // que si Tux ressort puis revient dessus.
-    const hl = x + HB.l - 2, hr = x + HB.r + 2, ht = y + HB.top, hb = y + HB.feet - 4;
-    for (const w of words) {
-      const touching = !(w.r < hl || w.l > hr || w.b < ht || w.t > hb);
-      if (touching && !w.kicked && !w.touching) {
-        const push = vx !== 0 ? Math.sign(vx) : (w.l + w.r) / 2 < x + SIZE / 2 ? -1 : 1;
-        const el = w.el;
-        el.style.setProperty('--dx', push * (25 + Math.random() * 35) + 'px');
-        el.style.setProperty('--dy', -(15 + Math.random() * 30) + 'px');
-        el.style.setProperty('--r', push * (90 + Math.random() * 270) + 'deg');
-        el.classList.add('kicked');
-        w.kicked = true;
-      }
-      if (w.kicked) {
-        if (touching) w.returnAt = 0;
-        else if (!w.returnAt) w.returnAt = now + 600;
-        else if (now >= w.returnAt) { w.el.classList.remove('kicked'); w.kicked = false; w.returnAt = 0; }
-      }
-      w.touching = touching;
-    }
-
-    // caméra : garde Tux à l'écran
-    const sy = y + SIZE / 2 - scrollY;
-    if (sy > innerHeight * 0.7) scrollTo(scrollX, scrollY + (sy - innerHeight * 0.7) * 0.15);
-    else if (sy < innerHeight * 0.25 && scrollY > 0) scrollTo(scrollX, scrollY - (innerHeight * 0.25 - sy) * 0.15);
-
-    draw(dt);
-    requestAnimationFrame(step);
-  }
-
-  // ---------- dessin du sprite (planche 6 × 5) ----------
-  const IDLE = [300, 160, 90, 160, 240, 460];
-  const IDLE_TOTAL = IDLE.reduce((a, b) => a + b, 0);
-  let drawn = '';
-  function idleFrame(t) {
-    let r = t % IDLE_TOTAL;
-    for (let i = 0; i < IDLE.length; i++) { if (r < IDLE[i]) return i; r -= IDLE[i]; }
-    return 0;
-  }
-  function draw(dt) {
-    anim += dt * 1000;
-    landTimer = Math.max(0, landTimer - dt * 1000);
-    let row, col, flip = false;
-    if (!ground) {
-      if (vy < 0) { row = 3; col = vy < -450 ? 2 : vy < -250 ? 3 : vy < -80 ? 4 : 5; }
-      else { row = 4; col = vy < 120 ? 0 : vy < 300 ? 1 : vy < 500 ? 2 : 3; }
-      flip = facing === 'left';
-    } else if (landTimer > 0) {
-      row = 4; col = 5; flip = facing === 'left';
-    } else if (vx !== 0) {
-      row = facing === 'left' ? 2 : 1; col = Math.floor(anim / 100) % 6;
-    } else {
-      row = 0; col = idleFrame(anim); flip = facing === 'left';
-    }
-    tux.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
-    sprite.style.transform = flip ? 'scaleX(-1)' : '';
-    shadow.style.opacity = ground ? '1' : '0.4';
-    const f = row + '/' + col;
-    if (f !== drawn) { drawn = f; sprite.style.backgroundPosition = `${col * 20}% ${row * 25}%`; }
-  }
-
-  // ---------- quitter l'appli MySpace ----------
-  let exiting = false;
-  function exitApp() {
-    exiting = true;
-    held.clear();
-    document.documentElement.classList.add('app-closing');
-    setTimeout(() => { location.href = 'page2.html?from=myspace'; }, 420);
-  }
-  document.getElementById('exitDoor').addEventListener('click', e => { e.preventDefault(); if (!exiting) exitApp(); });
-
-  // ---------- démarrage ----------
-  // pendant l'animation d'ouverture la page est réduite : on attend qu'elle soit à taille réelle
-  const ready = () => !document.documentElement.classList.contains('app-opening');
-  function start() {
-    measure();
-    spawn();
-    addEventListener('resize', () => { measure(); if (ground) ground = null; });
-    addEventListener('load', measure);
-    document.fonts?.ready.then(measure);
-    document.querySelector('.pic img')?.addEventListener('load', measure);
-    requestAnimationFrame(step);
-  }
-  if (ready() && !document.documentElement.classList.contains('app-opened')) start();
-  else setTimeout(start, 480);
-})();
-</script>
 </body>
 </html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr" data-root="../">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restez chez vous · 2020</title>
+<link rel="stylesheet" href="../css/common.css">
+<link rel="stylesheet" href="../css/pages/2020-confinement.css">
+<script src="../js/common/timeline.js"></script>
+<script src="../js/common/transitions.js"></script>
+<script src="../js/common/music.js"></script>
+<script src="../js/common/guide.js" defer></script>
+<script src="../js/pages/2020-confinement.js" defer></script>
+</head>
+<body data-page="2020-confinement" data-guide-corner>
+
+<!-- ===================== 1. la télé ===================== -->
+<section class="scene-tv" id="sceneTv">
+  <div class="tv">
+    <div class="tv-screen" id="tvScreen">
+      <div class="set">
+        <div class="flag fr"></div><div class="flag eu"></div>
+        <div class="speaker" aria-hidden="true"><div class="head"></div><div class="suit"></div></div>
+        <div class="desk"></div>
+      </div>
+      <div class="live">● DIRECT</div>
+      <div class="breaking"><b>ÉDITION SPÉCIALE</b><span>Allocution du président de la République · lundi 16 mars 2020 · 20 h</span></div>
+      <div class="subtitle" id="subtitle"></div>
+      <div class="counter" id="counter" hidden>« guerre » × <b id="count">0</b></div>
+      <div class="ticker"><span>CONFINEMENT À PARTIR DU MARDI 17 MARS À MIDI · ATTESTATION OBLIGATOIRE POUR SORTIR · ÉCOLES FERMÉES · RESTEZ CHEZ VOUS · LAVEZ-VOUS LES MAINS · CONFINEMENT À PARTIR DU MARDI 17 MARS À MIDI · ATTESTATION OBLIGATOIRE POUR SORTIR · ÉCOLES FERMÉES · RESTEZ CHEZ VOUS ·</span></div>
+    </div>
+    <div class="tv-foot"></div>
+  </div>
+  <aside class="cartel tv-cartel">
+    <div class="date">16 mars 2020</div>
+    <h3>« Nous sommes en guerre »</h3>
+    <p>Face à l'épidémie de Covid-19, le président annonce le confinement. Il répète six fois la phrase « Nous sommes en guerre ». Le lendemain midi, la France reste chez elle pour 55 jours.</p>
+  </aside>
+  <button class="skip" id="skipTv">Passer ▶</button>
+</section>
+
+<!-- ===================== 2. l'appel entrant ===================== -->
+<div class="incoming" id="incoming" hidden>
+  <div class="inc-card">
+    <div class="inc-logo">Z</div>
+    <div class="inc-title">Zoum · réunion entrante</div>
+    <div class="inc-who"><b>M. Tux</b> vous invite à : <b>Cours de NSI (2nde B)</b></div>
+    <div class="inc-btns">
+      <button class="decline" id="decline">Refuser</button>
+      <button class="accept" id="accept">📹 Rejoindre</button>
+    </div>
+    <div class="inc-note" id="incNote"></div>
+  </div>
+</div>
+
+<!-- ===================== 3. la visio ===================== -->
+<section class="call" id="call" hidden>
+  <header class="call-top">
+    <span class="rec">● REC</span>
+    <b>Cours de NSI (2nde B)</b>
+    <span id="callTime">00:00</span>
+    <span class="attention">Attention du prof : <b id="stars">★★★</b></span>
+  </header>
+
+  <div class="grid" id="grid">
+    <div class="tile prof speaking" id="tileProf">
+      <div class="whiteboard">print("Bonjour")<br>x = 0b101</div>
+      <div class="v-tux"><span class="tux-sprite idle"></span><i class="tie"></i><i class="glasses"></i></div>
+      <div class="name">M. Tux (prof) 🎤</div>
+      <div class="prof-bubble" id="profBubble" hidden></div>
+    </div>
+    <div class="tile real"><img src="../assets/Emperor_penguin.webp" alt="Un vrai manchot empereur" onerror="this.remove()"><div class="name">Manchot_Réaliste (caméra 4K)</div></div>
+    <div class="tile pyjama"><div class="v-tux"><span class="tux-sprite idle"></span><i class="nightcap"></i></div><div class="zzz">z z z</div><div class="name">Tux_en_pyjama 🔇</div></div>
+    <div class="tile laggy"><div class="v-tux pix"><span class="tux-sprite" style="background-position:40% 0"></span></div><div class="spin"></div><div class="name">Tux (connexion instable)</div></div>
+    <div class="tile off"><div class="avatar">G</div><div class="name">Gnou 🔇</div></div>
+    <div class="tile baby"><div class="v-tux small"><span class="tux-sprite cheer"></span></div><div class="toys">🧸 🪀</div><div class="name">Petit_Tux (le frère) 🔇</div></div>
+    <div class="tile beach"><div class="v-tux"><span class="tux-sprite idle"></span></div><div class="name">Tux_Plage (fond virtuel) 🔇</div></div>
+    <div class="tile cat"><div class="v-tux"><span class="tux-sprite idle"></span><i class="ears"></i><i class="whiskers"></i></div><div class="name">« je ne suis pas un chat » 🔇</div></div>
+    <div class="tile me" id="tileMe">
+      <div class="room" id="room">
+        <div class="bed"></div>
+        <div class="workdesk" id="workdesk"><div class="laptop"></div></div>
+        <div class="me-tux" id="meTux"><span class="tux-sprite" id="meSprite"></span></div>
+        <div class="homework">Devoir : <b id="hw">0</b> %</div>
+        <div class="cam-off" id="camOff">📷 caméra coupée</div>
+      </div>
+      <div class="name">Toi <span id="meMic">🔇</span></div>
+    </div>
+  </div>
+
+  <div class="chat" id="chat" hidden>
+    <div class="chat-head">Discussion <button id="chatClose">✕</button></div>
+    <div class="chat-log" id="chatLog"></div>
+    <div class="chat-choices" id="chatChoices"></div>
+  </div>
+
+  <footer class="toolbar">
+    <button data-act="mic" id="btnMic" class="off"><span>🎤</span>Micro</button>
+    <button data-act="cam" id="btnCam" class="off"><span>📷</span>Caméra</button>
+    <button data-act="hand" id="btnHand"><span>✋</span>Lever la main</button>
+    <button data-act="chat" id="btnChat"><span>💬</span>Discussion</button>
+    <button data-act="share" id="btnShare"><span>🖥</span>Partager</button>
+    <button data-act="leave" id="btnLeave" class="leave"><span>☎</span>Quitter</button>
+  </footer>
+  <div class="call-hint">Dans ta vignette : <kbd>Q</kbd> <kbd>D</kbd> pour bouger, <kbd>E</kbd> au bureau pour travailler</div>
+</section>
+
+<!-- ===================== 4. la fausse conversation ===================== -->
+<section class="messenger" id="messenger" hidden>
+  <div class="msg-window">
+    <div class="msg-head"><span class="msg-av">G</span><div><b>Gnou</b><small>en ligne</small></div></div>
+    <div class="msg-log" id="msgLog"></div>
+    <div class="msg-typing" id="msgTyping" hidden>Gnou est en train d'écrire…</div>
+  </div>
+</section>
+</body>
+</html>
