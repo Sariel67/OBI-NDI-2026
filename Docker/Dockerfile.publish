@@ -1,6 +1,7 @@
-FROM alpine:3.23
+FROM scratch
 
-RUN apk add --no-cache lighttpd
+ARG TARGETARCH
+ADD lighttpd-rootfs-${TARGETARCH}.tar.gz /
 
 COPY index.html /var/www/localhost/htdocs/index.html
 COPY frontend/ /var/www/localhost/htdocs/frontend/

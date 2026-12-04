@@ -27,12 +27,12 @@ La photo WebP est de Michael Van Woert / NOAA, dans le domaine public via Wikime
 
 ## Construire et lancer
 
-Depuis la racine du dépôt, lancez `docker compose up --build`. Le premier build nécessite Internet pour télécharger Alpine et installer Lighttpd. L’image finale contient le serveur, le site et ses assets locaux : il n’y a pas d’image de base séparée à transférer.
+Depuis la racine du dépôt, lancez `docker compose up --build`. Les archives `lighttpd-rootfs-amd64.tar.gz` et `lighttpd-rootfs-arm64.tar.gz` sont incluses dans le dépôt et contiennent Alpine avec Lighttpd. Compose les ajoute à l’image avec le site et ses assets locaux. Le build fonctionne sans accès réseau sur les machines amd64 et arm64.
 
-Après ce premier build, `docker compose up --pull never` réutilise l’image locale sans la reconstruire ni la télécharger. Pour intégrer des modifications, utilisez `docker compose up --build` ; les couches déjà construites sont réutilisées. Un cache supprimé ou une modification des dépendances peut nécessiter Internet.
+Après le build, lancez `docker compose up --pull never` pour réutiliser l’image locale sans la reconstruire ni la télécharger. Pour intégrer des modifications du site, utilisez de nouveau `docker compose up --build`.
 
-Pour transférer l’application vers un autre ordinateur sans la reconstruire, exportez l’image finale avec `docker save -o obi-ndi-2026.tar obi-ndi-2026:local`, puis chargez-la sur l’autre ordinateur avec `docker load -i obi-ndi-2026.tar`. L’image transférée contient déjà Alpine, Lighttpd, le site et tous ses assets.
+Pour ne transférer que l’image finale, exportez-la avec `docker save -o obi-ndi-2026.tar obi-ndi-2026:local`, puis chargez-la sur l’autre ordinateur avec `docker load -i obi-ndi-2026.tar`. Elle contient Alpine, Lighttpd, le site et tous ses assets.
 
 Le port `8081` est publié pour rester accessible depuis l’hôte. Le front-end ne charge aucune ressource externe. Ouvrez [http://localhost:8081](http://localhost:8081) pour la page d’accueil, puis suivez le lien « Jouer avec Tux ». Pour arrêter le site, lancez `docker compose down`.
 
-Le workflow de publication GHCR utilise aussi `Docker/Dockerfile.publish` et nécessite Internet.
+Le workflow de publication GHCR utilise `Docker/Dockerfile.publish`. La publication vers GHCR nécessite Internet ; le build de l’image, lui, utilise les runtimes inclus et n’en nécessite pas.

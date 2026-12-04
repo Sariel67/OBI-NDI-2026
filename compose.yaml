@@ -3,6 +3,8 @@ services:
     image: obi-ndi-2026:local
     build:
       context: .
-      dockerfile: Docker/Dockerfile.publish
+      dockerfile: Docker/Dockerfile
+      network: none
+      pull: false
     ports:
       - "8081:80"
