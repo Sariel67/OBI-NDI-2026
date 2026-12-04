@@ -153,7 +153,7 @@
   addEventListener('resize', resize); resize();
 
   const sheet = new Image();
-  sheet.src = Museum.asset('tux-sprite.webp');
+  sheet.src = Museum.asset('img/tux-sprite.webp');
 
   // ------------------------------------------------------------------ Tux
   const P = { w: 20, h: 42, x: 0, y: 0, vx: 0, vy: 0, ground: false, facing: 1, anim: 0, land: 0 };

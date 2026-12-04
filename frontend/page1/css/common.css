@@ -1,4 +1,5 @@
 [hidden] { display: none !important; }
+html { overflow-x: clip; }   /* un décor trop large ne doit pas élargir la page sur mobile */
 /* =====================================================================
    Styles communs à toutes les salles du musée :
    sprite de Tux, guide, bulles, transitions, bandeau fiction.
@@ -7,7 +8,7 @@
 /* ---------- planche de sprites de Tux (6 colonnes × 5 lignes) ---------- */
 .tux-sprite {
   display: block; width: 100%; height: 100%;
-  background: url("../assets/tux-sprite.webp") no-repeat 0 0 / 600% 500%;
+  background: url("../assets/img/tux-sprite.webp") no-repeat 0 0 / 600% 500%;
   image-rendering: pixelated;
 }
 .tux-sprite.idle { animation: tux-idle 1.4s steps(1) infinite; }
@@ -46,7 +47,7 @@ html.tr-enter::after {
 .guide-pill:hover { transform: translateY(-1px); }
 .guide-pill-year { font-size: 15px; font-weight: 800; color: #ffcf3f; }
 .guide-pill.fiction .guide-pill-year { color: #d59bff; }
-.guide-pill-tux { width: 24px; height: 24px; background: url("../assets/tux-sprite.webp") no-repeat 0 0 / 600% 500%; image-rendering: pixelated; }
+.guide-pill-tux { width: 24px; height: 24px; background: url("../assets/img/tux-sprite.webp") no-repeat 0 0 / 600% 500%; image-rendering: pixelated; }
 @media (max-width: 560px) { .guide-pill-title { display: none; } }
 
 /* ---------- Tux cliquable ---------- */
@@ -151,7 +152,7 @@ html.tr-enter::after {
 /* ---------- Tux jouable (moteur tux-platformer.js) : styles par défaut ---------- */
 :where(.tuxp) { position: absolute; top: 0; left: 0; z-index: 50; pointer-events: none; will-change: transform; }
 :where(.tuxp) .shadow { position: absolute; left: 24%; right: 24%; bottom: 7%; height: 10%; background: radial-gradient(ellipse, rgba(0,0,0,.45), transparent 70%); }
-:where(.tuxp) .sprite { position: absolute; inset: 0; image-rendering: pixelated; background: url("../assets/tux-sprite.webp") no-repeat 0 0 / 600% 500%; }
+:where(.tuxp) .sprite { position: absolute; inset: 0; image-rendering: pixelated; background: url("../assets/img/tux-sprite.webp") no-repeat 0 0 / 600% 500%; }
 :where(.w) { display: inline-block; transition: transform .25s cubic-bezier(.2,1.6,.4,1), color .25s; }
 :where(.w.kicked) { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); color: var(--kick-color, #f7931a); transition: transform .3s ease-out, color .1s; }
 :where(.bump) { animation: tp-bump .28s ease-out; }
@@ -164,3 +165,20 @@ html.tr-enter::after {
 :where(.hint) { position: fixed; left: 10px; bottom: 10px; z-index: 70; background: rgba(255,255,255,.94); color: #111; border: 2px solid #111; border-radius: 8px; padding: 5px 9px; font: 12px/1.8 system-ui, sans-serif; box-shadow: 3px 3px 0 rgba(0,0,0,.3); }
 :where(.hint) kbd { display: inline-block; min-width: 18px; text-align: center; border: 1px solid #555; border-bottom-width: 3px; border-radius: 4px; background: #fff; font: bold 11px monospace; padding: 0 4px; }
 :where(.hint) kbd.on { background: #ffcf3f; }
+
+/* ---------- Tux en liberté (tux-roam.js) et cibles « Entrée » ---------- */
+.tux-target { outline: 3px dashed #ffcf3f !important; outline-offset: 3px; }
+.roam-hint { left: 50% !important; transform: translateX(-50%); bottom: 8px !important; z-index: 8700 !important; white-space: nowrap; transition: opacity .8s; font-size: 11px !important; }
+.roam-hint.faded { opacity: .35; }
+.roam-hint:hover { opacity: 1; }
+.roam-x { margin-left: 6px; border: 0; background: none; font: bold 14px system-ui; cursor: pointer; }
+body.tux-off #tux { display: none; }
+@media (max-width: 640px) { .roam-hint { display: none; } }
+
+/* ---------- manette tactile de Tux (téléphones, tablettes) ---------- */
+.tux-pad { position: fixed; left: 0; right: 0; bottom: max(8px, env(safe-area-inset-bottom)); z-index: 8900; display: flex; gap: 8px; padding: 0 10px; pointer-events: none; }
+.tux-pad span { flex: 1; }
+.tux-pad button { pointer-events: auto; width: 52px; height: 52px; border: 2px solid #111; border-radius: 50%; background: rgba(255,255,255,.82); color: #111; font: 800 20px/1 system-ui, sans-serif; box-shadow: 0 3px 0 #111; touch-action: none; user-select: none; -webkit-user-select: none; }
+.tux-pad button.on { background: #ffcf3f; transform: translateY(2px); box-shadow: 0 1px 0 #111; }
+@media (pointer: coarse) { .hint, .roam-hint { display: none !important; } }
+@media (max-width: 560px) { .fiction-banner { left: 10px; transform: none; top: 14px; font-size: 9px; letter-spacing: 1px; } }

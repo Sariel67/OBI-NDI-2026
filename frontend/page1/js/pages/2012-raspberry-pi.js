@@ -11,6 +11,46 @@
   const $ = id => document.getElementById(id);
   const stage = $('stage'), wrap = $('stageWrap'), desk = $('desk');
 
+  // ------------------------------------------------- alerte « Tux sauvage »
+  // Grande alerte plein écran (radar, bandes qui clignotent, point d'exclamation)
+  // avant de partir vers 2016. On clique (ou Tux appuie sur Entrée) pour y aller.
+  let alerted = false;
+  function wildAlert() {
+    if (alerted) return;
+    alerted = true;
+    const box = document.createElement('div');
+    box.className = 'wild-alert';
+    box.setAttribute('role', 'alertdialog');
+    box.setAttribute('aria-label', 'Un Tux sauvage a été repéré');
+    box.innerHTML = `
+      <div class="wa-flash"></div>
+      <div class="wa-bands"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="wa-card">
+        <div class="wa-radar"><div class="wa-sweep"></div><div class="wa-blip"></div><div class="wa-me"></div></div>
+        <div class="wa-bang">!</div>
+        <h2>Un Tux sauvage<br>est détecté !</h2>
+        <p>Module GPS : signal à <b>40 m</b> de ta position.<br>Sortir le chercher dans la rue ? On est en <b>2016</b>…</p>
+        <button class="next-btn wa-go">📍 Partir à sa recherche ▶</button>
+      </div>`;
+    document.body.appendChild(box);
+    try { beep(); } catch {}
+    box.querySelector('.wa-go').addEventListener('click', e => {
+      Transition.go('2016-pokemon-go.html', 'iris', { x: e.clientX, y: e.clientY });
+    });
+    setTimeout(() => box.querySelector('.wa-go').focus({ preventScroll: true }), 900);
+  }
+  function beep() {   // petit « bip-bip » de détecteur (WebAudio, aucun fichier)
+    const A = window.AudioContext || window.webkitAudioContext;
+    if (!A || window.Music?.muted) return;
+    const ac = new A();
+    [0, .18, .36].forEach((t, i) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'square'; o.frequency.value = i === 2 ? 1320 : 990;
+      g.gain.setValueAtTime(.06, ac.currentTime + t); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + t + .15);
+      o.connect(g).connect(ac.destination); o.start(ac.currentTime + t); o.stop(ac.currentTime + t + .16);
+    });
+  }
+
   // ------------------------------------------------- mise à l'échelle
   let scale = 1;
   function fit() {
@@ -147,9 +187,8 @@
       print('FIX 3D ✔  précision ±3 m', 'warn');
       await sleep(500);
       print('⚠ ALERTE : un Tux sauvage a été repéré à 40 m de ta position !', 'warn');
-      await sleep(1300);
-      const r = $('gps').getBoundingClientRect();
-      Transition.go('2016-pokemon-go.html', 'iris', { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+      await sleep(600);
+      wildAlert();
     },
     'minecraft-pi': async () => {
       print('Lancement de Minecraft: Pi Edition… (sorti en février 2013, gratuit, et on pouvait le programmer en Python !)');

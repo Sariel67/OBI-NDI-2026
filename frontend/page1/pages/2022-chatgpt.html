@@ -10,9 +10,11 @@
 <script src="../js/common/transitions.js"></script>
 <script src="../js/common/music.js"></script>
 <script src="../js/common/guide.js" defer></script>
+<script src="../js/common/tux-platformer.js" defer></script>
+<script src="../js/common/tux-roam.js" defer></script>
 <script src="../js/pages/2022-chatgpt.js" defer></script>
 </head>
-<body data-page="2022-chatgpt" data-guide-corner>
+<body data-page="2022-chatgpt" data-tux-roam data-tux-platforms="h3, button, .next-btn, .cartel, .composer, .msg, .captcha, .cap-check, .hand, .r-form">
 
 <div class="app">
   <aside class="side">
@@ -34,7 +36,7 @@
 
   <main class="main">
     <header class="top"><b>TuxGPT</b> <span>aperçu de recherche · version du 30 nov. 2022</span></header>
-    <div class="log" id="log"></div>
+    <div class="log" id="log" data-tux-scroll></div>
     <div class="suggest" id="suggest"></div>
     <form class="composer" id="composer" autocomplete="off">
       <input id="input" placeholder="Envoyer un message…" disabled aria-label="Message">
@@ -53,7 +55,7 @@
     </div>
 
     <div class="cap-step" data-step="1">
-      <label class="cap-check" id="capCheck"><span class="box" id="capBox"></span> Je ne suis pas une IA</label>
+      <label class="cap-check" id="capCheck" data-tux-act><span class="box" id="capBox"></span> Je ne suis pas une IA</label>
       <p class="cap-msg" id="capMsg1"></p>
     </div>
 

@@ -15,7 +15,7 @@
   function addMsg(who, text = '') {
     const m = document.createElement('div');
     m.className = 'msg ' + who;
-    m.innerHTML = `<div class="av">${who === 'bot' ? '<span class="tux-sprite idle"></span>' : 'TOI'}</div><div class="txt"></div>`;
+    m.innerHTML = `<div class="av">${who === 'bot' ? '🤖' : 'TOI'}</div><div class="txt"></div>`;
     m.querySelector('.txt').textContent = text;
     log.appendChild(m);
     log.scrollTop = log.scrollHeight;

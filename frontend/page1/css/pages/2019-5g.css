@@ -46,3 +46,4 @@ body.fast::before { animation-duration: 1.5s; }
 
 .streak { position: fixed; left: 0; top: 70%; width: 90px; height: 90px; z-index: 2; transform: translateX(-200px); pointer-events: none; }
 .streak::before { content: ""; position: absolute; right: 70%; top: 30%; width: 60vw; height: 40%; background: repeating-linear-gradient(transparent 0 6px, rgba(168,85,247,.7) 6px 8px); mask-image: linear-gradient(90deg, transparent, #000); -webkit-mask-image: linear-gradient(90deg, transparent, #000); }
+.streak .packet { position: absolute; inset: 0; display: grid; place-items: center; font-size: 60px; }

@@ -1,11 +1,5 @@
-@font-face {
-  font-family: "UnifrakturMaguntia";
-  src: url("../../assets/UnifrakturMaguntia-Regular.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
+/* police gothique locale (SIL Open Font License) */
+@font-face { font-family: "UnifrakturMaguntia"; src: url("../../assets/fonts/unifraktur-maguntia.woff2") format("woff2"); font-display: swap; }
   * { box-sizing: border-box; }
   :root { --pink: #ff2fa0; --pink2: #ff8ad0; --dark: #0b0008; }
   body {
@@ -103,7 +97,7 @@
   #tux .shadow { position: absolute; left: 24%; right: 24%; bottom: 7%; height: 10%; background: radial-gradient(ellipse, rgba(255,47,160,.55), transparent 70%); }
   #tux .sprite {
     position: absolute; inset: 0; image-rendering: pixelated;
-    background: url("../../assets/tux-sprite.webp") no-repeat 0 0 / 600% 500%;
+    background: url("../../assets/img/tux-sprite.webp") no-repeat 0 0 / 600% 500%;
     filter: drop-shadow(0 0 3px rgba(255,47,160,.8));
   }
   .w { display: inline-block; transition: transform .25s cubic-bezier(.2,1.6,.4,1), color .25s; }

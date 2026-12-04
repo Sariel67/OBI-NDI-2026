@@ -10,9 +10,11 @@
 <script src="../js/common/transitions.js"></script>
 <script src="../js/common/music.js"></script>
 <script src="../js/common/guide.js" defer></script>
+<script src="../js/common/tux-platformer.js" defer></script>
+<script src="../js/common/tux-roam.js" defer></script>
 <script src="../js/pages/2037-presidents.js" defer></script>
 </head>
-<body data-page="2037-presidents" data-guide-corner>
+<body data-page="2037-presidents" data-tux-roam>
 <div class="fiction-banner">🔮 Fiction · scénario imaginé</div>
 
 <main class="office">
@@ -32,14 +34,14 @@
 
   <section class="scene" id="scene">
     <div class="ribbon" id="ribbon"><span></span></div>
-    <div class="podium">🎤</div>
+    <div class="mic-stand" aria-hidden="true"><span>🎤</span></div>
     <div class="crowd" id="crowd"></div>
-    <span class="tux-sprite idle" id="tuxPres"></span>
+    <span class="pres" id="tuxPres" aria-label="Toi, le ou la président·e">🤵</span>
     <p class="caption" id="caption">Clique sur une tâche de l'agenda.</p>
   </section>
 
   <div class="end cartel" id="end" hidden>
-    <b>Tux, conseiller (humain… enfin, manchot) :</b>
+    <b>Tux, ton conseiller :</b>
     <span id="endText"></span>
     <button class="next-btn" id="next" hidden>▶ 2041</button>
   </div>

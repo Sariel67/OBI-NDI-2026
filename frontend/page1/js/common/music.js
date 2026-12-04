@@ -35,8 +35,10 @@
     const id = document.body.dataset.music || document.body.dataset.page;
     const track = TRACKS[id];
     if (!track || !window.Museum) return;
-    const source = `${Museum.root}../../musique/${encodeURIComponent(track)}`;
-    audio = new Audio(new URL(source, location.href).href);
+    const pageRoot = new URL(Museum.root || './', location.href);
+    // Le dépôt sert les morceaux à sa racine. Le dossier autonome les place avec ses assets.
+    const trackDirectory = pageRoot.pathname.endsWith('/frontend/page1/') ? '../../musique/' : 'assets/music/';
+    audio = new Audio(new URL(trackDirectory + encodeURIComponent(track), pageRoot).href);
     audio.autoplay = !muted;
     audio.loop = true;
     audio.volume = 0.55;

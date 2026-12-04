@@ -11,7 +11,7 @@
 (function () {
   if (document.documentElement.classList.contains('embed')) return;
 
-  let panel, isOpen = false, corner = null, view = 'info';
+  let panel, pill, isOpen = false, corner = null, view = 'info';
   const $ = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -24,18 +24,18 @@
     if (!entry) return;
 
     // ---- pastille de l'année, en haut à droite
-    const pill = $('button', 'guide-pill' + (entry.fiction ? ' fiction' : ''),
+    pill = $('button', 'guide-pill' + (entry.fiction ? ' fiction' : ''),
       `<span class="guide-pill-year">${entry.year}</span><span class="guide-pill-title">${esc(entry.title)}</span><span class="guide-pill-tux" aria-hidden="true"></span>`);
     pill.title = 'Ouvrir le guide (H)';
     pill.addEventListener('click', () => toggle());
     document.body.appendChild(pill);
 
     // ---- Tux cliquable
+    //  data-guide-corner : petit Tux dans le coin ; data-guide-pill-only : seulement la pastille
+    //  (salles où Tux est déjà un personnage du jeu, pour qu'il n'y ait qu'un seul Tux)
     const target = tuxTarget();
-    if (target && !document.body.hasAttribute('data-guide-corner')) {
-      target.classList.add('guide-clickable');
-      target.addEventListener('click', e => { e.stopPropagation(); toggle(); });
-    } else {
+    if (target && !document.body.hasAttribute('data-guide-corner')) attach(target);
+    else if (!document.body.hasAttribute('data-guide-pill-only')) {
       corner = $('button', 'guide-corner', '<span class="tux-sprite idle"></span>');
       corner.setAttribute('aria-label', 'Tux, ton guide : clique pour savoir où tu es');
       corner.addEventListener('click', () => toggle());
@@ -89,6 +89,15 @@
     let seen = false;
     try { seen = sessionStorage.getItem('museum.seen.' + entry.id) === '1'; sessionStorage.setItem('museum.seen.' + entry.id, '1'); } catch {}
     if (!seen) setTimeout(() => say('Clique sur moi si tu es perdu !', { duration: 3800 }), 1400);
+  }
+
+  /** Branche le guide sur un Tux apparu après coup (et retire le Tux du coin). */
+  function attach(el) {
+    if (!el || el.dataset.guideAttached) return;
+    el.dataset.guideAttached = '1';
+    el.classList.add('guide-clickable');
+    el.addEventListener('click', e => { e.stopPropagation(); toggle(); });
+    if (corner) { corner.remove(); corner = null; }
   }
 
   function renderInfo() {
@@ -166,8 +175,8 @@
     if (asHtml) bubble.innerHTML = text; else bubble.textContent = text;
     if (onClick) { bubble.classList.add('clickable'); bubble.addEventListener('click', onClick); }
     document.body.appendChild(bubble);
-    const anchor = corner || tuxTarget();
     const place = () => {
+      const anchor = corner || tuxTarget() || pill;
       if (!bubble || !anchor) return;
       const r = anchor.getBoundingClientRect();
       const bw = bubble.offsetWidth, bh = bubble.offsetHeight;
@@ -190,7 +199,7 @@
     bubble = null;
   }
 
-  window.Guide = { open, close, toggle, say, hush, get isOpen() { return isOpen; } };
+  window.Guide = { open, close, toggle, say, hush, attach, get isOpen() { return isOpen; } };
   // les scripts « defer » des pages s'exécutent avant DOMContentLoaded : on attend
   // cet événement pour que le Tux jouable (#tux) existe déjà quand on s'y accroche
   if (document.readyState !== 'complete') addEventListener('DOMContentLoaded', build);

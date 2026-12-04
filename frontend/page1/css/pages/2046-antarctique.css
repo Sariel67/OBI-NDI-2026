@@ -44,4 +44,5 @@ body.end { background: linear-gradient(#dff1ff, #ffffff); }
 .lead { font-size: 19px; }
 .outro .cartel p { margin: 6px 0; }
 .credits { display: flex; align-items: center; gap: 14px; margin: 24px 0; }
-.credits .tux-sprite { width: 100px; height: 100px; flex-shrink: 0; }
+.credits-ico { font-size: 60px; }
+@media (max-width: 640px) { .phone { right: 50%; transform: translateX(50%); top: 34%; } .narr { top: 9%; font-size: 14px; } .sun { width: 70px; height: 70px; } }

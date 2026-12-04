@@ -24,7 +24,7 @@ h1.flash { animation: flash .6s ease-out; }
 .orb.merged span { font-size: 26px; letter-spacing: 4px; background: rgba(5,11,24,.7); padding: 6px 12px; border-radius: 8px; animation: spin 6s linear infinite reverse; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes pulse { to { box-shadow: 0 0 110px rgba(200,140,255,1); } }
-.sign { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); }
+.sign { position: absolute; left: 0; right: 0; bottom: 0; width: max-content; margin: 0 auto; }
 
 .world { text-align: center; }
 #map { width: 100%; filter: drop-shadow(0 0 8px rgba(120,220,255,.3)); }
@@ -37,6 +37,6 @@ h1.flash { animation: flash .6s ease-out; }
 @keyframes tick { to { transform: translateX(-100%); } }
 
 .tux-reporter { position: fixed; left: 20px; bottom: 50px; display: flex; align-items: flex-end; gap: 8px; max-width: 520px; z-index: 5; animation: guide-pop .4s cubic-bezier(.2,1.4,.4,1); }
-.tux-reporter .tux-sprite { width: 90px; height: 90px; flex-shrink: 0; }
+.reporter-av { flex-shrink: 0; width: 70px; height: 70px; display: grid; place-items: center; margin-bottom: 20px; border-radius: 50%; background: #fbfaf6; border: 2px solid #111; font-size: 36px; }
 .tux-reporter .cartel { margin-bottom: 20px; }
 .tux-reporter .next-btn { margin-top: 8px; }
