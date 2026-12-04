@@ -2,7 +2,8 @@ FROM alpine:3.23
 
 RUN apk add --no-cache lighttpd
 
-COPY Projet/ /var/www/localhost/htdocs/
+COPY index.html /var/www/localhost/htdocs/index.html
+COPY frontend/ /var/www/localhost/htdocs/frontend/
 
 EXPOSE 80
 
