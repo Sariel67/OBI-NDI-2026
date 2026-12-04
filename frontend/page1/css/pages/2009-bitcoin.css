@@ -1,5 +1,5 @@
   * { box-sizing: border-box; }
-  :root { --sprite: url("../../assets/img/tux-sprite.png"); }
+  :root { --sprite: url("../../assets/tux-sprite.webp"); }
   body { margin: 0; background: #5b5f66; font-family: Tahoma, Verdana, sans-serif; color: #111; }
 
   /* ---------- fenêtre de lecteur PDF façon 2008 ---------- */

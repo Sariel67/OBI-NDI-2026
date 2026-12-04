@@ -1,12 +1,29 @@
 'use strict';
 /* =====================================================================
-   Musique de fond : assets/music/<id-de-la-page>.mp3, en boucle.
+   Musique de fond : morceaux locaux de musique/, en boucle.
    Si le fichier n'existe pas, rien ne se passe. Les navigateurs bloquent
    le son avant la première interaction : on démarre au premier clic ou
    à la première touche. Le choix « muet » est retenu d'une salle à l'autre.
    ===================================================================== */
 (function () {
   const KEY = 'museum.muted';
+  const TRACKS = {
+    '2006-myspace': 'myspace v2.mp3',
+    '2007-iphone': 'apple.mp3',
+    '2009-bitcoin': 'Bitcoin music.mp3',
+    '2011-minecraft': 'Minecraft song_2.mp3',
+    '2012-raspberry-pi': 'raspberry pi.mp3',
+    '2016-pokemon-go': 'pokemon go.mp3',
+    '2017-wannacry': 'wannacry.mp3',
+    '2018-rgpd': 'RGPD.mp3',
+    '2019-5g': 'android.mp3',
+    '2022-chatgpt': 'IA.mp3',
+    '2028-fusion': "Doomsd'AI.mp3",
+    '2031-humanity': 'humanity2.mp3',
+    '2037-presidents': 'President Replaced by AI.mp3',
+    '2041-datacenters': 'Datacenter causing Fast Warming.mp3',
+    '2046-antarctique': 'sahara type beat.mp3',
+  };
   let muted = false;
   try { muted = localStorage.getItem(KEY) === '1'; } catch {}
   let audio = null, available = false, started = false;
@@ -15,13 +32,16 @@
   function init() {
     if (document.documentElement.classList.contains('embed')) return;
     const id = document.body.dataset.music || document.body.dataset.page;
-    if (!id || !window.Museum) return;
-    audio = new Audio(Museum.asset(`music/${id}.mp3`));
+    const track = TRACKS[id];
+    if (!track || !window.Museum) return;
+    const source = `${Museum.root}../../musique/${encodeURIComponent(track)}`;
+    audio = new Audio(new URL(source, location.href).href);
     audio.loop = true;
     audio.volume = 0.55;
     audio.preload = 'auto';
     audio.addEventListener('canplay', () => { available = true; notify(); }, { once: true });
     audio.addEventListener('error', () => { available = false; audio = null; notify(); }, { once: true });
+    audio.addEventListener('timeupdate', notify);
     const kick = () => { if (!started && !muted) play(); };
     addEventListener('pointerdown', kick, { capture: true });
     addEventListener('keydown', kick, { capture: true });
@@ -35,6 +55,8 @@
   window.Music = {
     get available() { return !!audio && available; },
     get muted() { return muted; },
+    get currentTime() { return audio?.currentTime || 0; },
+    get duration() { return audio?.duration || 0; },
     toggle() {
       muted = !muted;
       try { localStorage.setItem(KEY, muted ? '1' : '0'); } catch {}

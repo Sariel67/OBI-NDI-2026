@@ -30,19 +30,27 @@ addEventListener('DOMContentLoaded', () => {
   });
 
   // ---------- lecteur « Profile Song » ----------
-  let playing = false, t = 0, timer;
+  let playing = false;
   const btn = document.getElementById('play'), prog = document.getElementById('prog'), time = document.getElementById('time');
+  function updateProgress() {
+    const currentTime = window.Music?.currentTime ?? 0;
+    const duration = window.Music?.duration ?? 0;
+    if (!Number.isFinite(duration) || duration <= 0) {
+      prog.style.width = '0%';
+      time.textContent = '0:00';
+      return;
+    }
+    prog.style.width = (currentTime / duration * 100) + '%';
+    const seconds = Math.floor(currentTime);
+    time.textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+  }
+  window.Music?.onChange(updateProgress);
   btn.onclick = () => {
     playing = !playing;
     btn.textContent = playing ? '❚❚' : '▶';
+    btn.setAttribute('aria-label', playing ? 'Mettre la musique en pause' : 'Lire la musique');
     if (window.Music?.available && window.Music.muted === playing) window.Music.toggle();
-    if (playing) {
-      timer = setInterval(() => {
-        t = (t + 1) % 180;
-        prog.style.width = (t / 180 * 100) + '%';
-        time.textContent = Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
-      }, 1000);
-    } else clearInterval(timer);
+    updateProgress();
   };
 
   if (EMBED) return;
