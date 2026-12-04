@@ -1,9 +1,8 @@
 'use strict';
 /* =====================================================================
    Musique de fond : morceaux locaux de musique/, en boucle.
-   Si le fichier n'existe pas, rien ne se passe. Les navigateurs bloquent
-   le son avant la première interaction : on démarre au premier clic ou
-   à la première touche. Le choix « muet » est retenu d'une salle à l'autre.
+   Chaque page musicale tente de démarrer sa piste à l'arrivée.
+   Le choix « muet » est retenu d'une salle à l'autre.
    ===================================================================== */
 (function () {
   const KEY = 'museum.muted';
@@ -36,6 +35,7 @@
     if (!track || !window.Museum) return;
     const source = `${Museum.root}../../musique/${encodeURIComponent(track)}`;
     audio = new Audio(new URL(source, location.href).href);
+    audio.autoplay = !muted;
     audio.loop = true;
     audio.volume = 0.55;
     audio.preload = 'auto';
@@ -45,10 +45,19 @@
     const kick = () => { if (!started && !muted) play(); };
     addEventListener('pointerdown', kick, { capture: true });
     addEventListener('keydown', kick, { capture: true });
+    const startWhenVisible = () => {
+      if (!document.hidden && !started && !muted) play();
+    };
+    addEventListener('pageshow', startWhenVisible, { once: true });
+    document.addEventListener('visibilitychange', startWhenVisible);
+    startWhenVisible();
   }
   function play() {
     if (!audio || muted) return;
-    audio.play().then(() => { started = true; notify(); }).catch(() => {});
+    audio.play().then(() => { started = true; notify(); }).catch(error => {
+      if (error.name === 'NotAllowedError') return;
+      console.error('Impossible de lire la musique de cette page.', error);
+    });
   }
   function notify() { listeners.forEach(f => f()); }
 
