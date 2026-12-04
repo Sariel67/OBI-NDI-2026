@@ -1,17 +1,10 @@
 services:
   web:
     image: obi-ndi-2026:local
-    pull_policy: build
     build:
       context: .
       dockerfile: Docker/Dockerfile
       network: none
       pull: false
-    networks:
-      - offline
     ports:
-      - "8080:80"
-
-networks:
-  offline:
-    internal: true
+      - "8081:80"
