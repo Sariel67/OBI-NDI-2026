@@ -25,7 +25,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
-          file: Docker/Dockerfile.publish
+          file: Docker/Dockerfile
           push: true
           tags: |
             ghcr.io/sariel67/obi-ndi-2026:latest

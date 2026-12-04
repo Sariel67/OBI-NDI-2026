@@ -1,1 +1,3 @@
 **/.DS_Store
+musique/*.mp3
+!musique/myspace v2.mp3

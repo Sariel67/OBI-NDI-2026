@@ -21,7 +21,7 @@ Pour limiter la taille de l’image Docker, optimisez les médias avant de les a
 
 ## Assets locaux de la page Tux
 
-La page utilise `Emperor_penguin.webp` (220 × 322, WebP qualité 82, 12 342 octets), `UnifrakturMaguntia-Regular.woff2` (subset de 2 920 octets contenant les glyphes du titre), `tux-sprite.webp` (spritesheet 768 × 640 en WebP sans perte, 248 194 octets) et `musique/myspace.mp3` pour le lecteur du profil. La lecture automatique peut être bloquée par les paramètres du navigateur ; le bouton permet alors de lancer la musique. Les six MP3 du dépôt sont en stéréo 44,1 kHz à 112 kbit/s ; leur taille totale est passée de 3 413 817 à 2 991 537 octets. Le dossier ne contient pas de vidéo. La spritesheet conserve exactement les pixels du PNG intégré d’origine, tout en passant de 374 626 à 248 194 octets. Son extraction réduit `index.html` de 524 839 à 25 335 octets.
+La page utilise `Emperor_penguin.webp` (220 × 322, WebP qualité 82, 12 342 octets), `UnifrakturMaguntia-Regular.woff2` (subset de 2 920 octets contenant les glyphes du titre), `tux-sprite.webp` (spritesheet 768 × 640 en WebP sans perte, 248 194 octets) et `musique/myspace v2.mp3` pour le lecteur du profil. La lecture automatique peut être bloquée par les paramètres du navigateur ; le bouton permet alors de lancer la musique. Les 12 MP3 présents sont en stéréo 44,1 kHz à 112 kbit/s ; le réencodage des sept fichiers à 128 kbit/s a économisé 247 990 octets. Le dossier ne contient pas de vidéo. La spritesheet conserve exactement les pixels du PNG intégré d’origine, tout en passant de 374 626 à 248 194 octets. Son extraction réduit `index.html` de 524 839 à 25 335 octets.
 
 La police a été sous-échantillonnée pour le seul titre « Tux_LeManchot » : si ce texte change, régénérez le subset avec les nouveaux caractères. Les originaux des médias réencodés ne sont pas conservés dans le dépôt.
 
@@ -37,4 +37,4 @@ Pour ne transférer que l’image finale, exportez-la avec `docker save -o obi-n
 
 Le port `8081` est publié pour rester accessible depuis l’hôte. Le front-end ne charge aucune ressource externe. Ouvrez [http://localhost:8081](http://localhost:8081) pour la page d’accueil, puis suivez le lien « Jouer avec Tux ». Pour arrêter le site, lancez `docker compose down`.
 
-Le workflow de publication GHCR utilise `Docker/Dockerfile.publish`. La publication vers GHCR nécessite Internet ; le build de l’image, lui, utilise les runtimes inclus et n’en nécessite pas.
+Le workflow de publication GHCR utilise le même fichier `Docker/Dockerfile` que le build local. La publication vers GHCR nécessite Internet ; le build de l’image, lui, utilise les runtimes inclus et n’en nécessite pas.
