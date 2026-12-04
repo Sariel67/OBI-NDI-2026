@@ -16,6 +16,7 @@
     '2017-wannacry': 'wannacry.mp3',
     '2018-rgpd': 'RGPD.mp3',
     '2019-5g': 'android.mp3',
+    '2020-confinement': 'nous sommes en guerre.mp3',
     '2022-chatgpt': 'IA.mp3',
     '2028-fusion': "Doomsd'AI.mp3",
     '2031-humanity': 'humanity2.mp3',
