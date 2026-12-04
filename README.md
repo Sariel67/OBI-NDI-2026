@@ -21,7 +21,9 @@ Pour limiter la taille de l’image Docker, optimisez les médias avant de les a
 
 ## Assets locaux de la page Tux
 
-La page utilise `Emperor_penguin.webp` (220 × 322, qualité WebP 85), `UnifrakturMaguntia-Regular.woff2`, `tux-sprite.webp` (spritesheet 768 × 640 en WebP sans perte) et `musique/myspace.mp3` pour le lecteur du profil. La lecture automatique peut être bloquée par les paramètres du navigateur ; le bouton permet alors de lancer la musique. La spritesheet conserve exactement les pixels du PNG intégré d’origine, tout en passant de 374 626 à 248 194 octets. Son extraction réduit `index.html` de 524 839 à 25 335 octets. Les originaux non optimisés ont été supprimés.
+La page utilise `Emperor_penguin.webp` (220 × 322, WebP qualité 82, 12 342 octets), `UnifrakturMaguntia-Regular.woff2` (subset de 2 920 octets contenant les glyphes du titre), `tux-sprite.webp` (spritesheet 768 × 640 en WebP sans perte, 248 194 octets) et `musique/myspace.mp3` pour le lecteur du profil. La lecture automatique peut être bloquée par les paramètres du navigateur ; le bouton permet alors de lancer la musique. Les six MP3 du dépôt sont en stéréo 44,1 kHz à 112 kbit/s ; leur taille totale est passée de 3 413 817 à 2 991 537 octets. Le dossier ne contient pas de vidéo. La spritesheet conserve exactement les pixels du PNG intégré d’origine, tout en passant de 374 626 à 248 194 octets. Son extraction réduit `index.html` de 524 839 à 25 335 octets.
+
+La police a été sous-échantillonnée pour le seul titre « Tux_LeManchot » : si ce texte change, régénérez le subset avec les nouveaux caractères. Les originaux des médias réencodés ne sont pas conservés dans le dépôt.
 
 La photo WebP est de Michael Van Woert / NOAA, dans le domaine public via Wikimedia Commons. La police WOFF2 est distribuée sous la licence SIL Open Font License 1.1 ; le texte de la licence est fourni dans `OFL.txt`.
 
