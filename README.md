@@ -21,13 +21,13 @@ Pour limiter la taille de l’image Docker, optimisez les médias avant de les a
 
 ## Assets locaux de la page Tux
 
-La page utilise `Emperor_penguin.webp` (220 × 322, qualité WebP 85), `UnifrakturMaguntia-Regular.woff2` et `tux-sprite.webp` (spritesheet 768 × 640 en WebP sans perte). La spritesheet conserve exactement les pixels du PNG intégré d’origine, tout en passant de 374 626 à 248 194 octets. Son extraction réduit `index.html` de 524 839 à 25 335 octets. Les originaux non optimisés ont été supprimés.
+La page utilise `Emperor_penguin.webp` (220 × 322, qualité WebP 85), `UnifrakturMaguntia-Regular.woff2`, `tux-sprite.webp` (spritesheet 768 × 640 en WebP sans perte) et `musique/myspace.mp3` pour le lecteur du profil. La lecture automatique peut être bloquée par les paramètres du navigateur ; le bouton permet alors de lancer la musique. La spritesheet conserve exactement les pixels du PNG intégré d’origine, tout en passant de 374 626 à 248 194 octets. Son extraction réduit `index.html` de 524 839 à 25 335 octets. Les originaux non optimisés ont été supprimés.
 
 La photo WebP est de Michael Van Woert / NOAA, dans le domaine public via Wikimedia Commons. La police WOFF2 est distribuée sous la licence SIL Open Font License 1.1 ; le texte de la licence est fourni dans `OFL.txt`.
 
 ## Construire et lancer
 
-Depuis la racine du dépôt, lancez `docker compose up --build`. Les archives `lighttpd-rootfs-amd64.tar.gz` et `lighttpd-rootfs-arm64.tar.gz` sont incluses dans le dépôt et contiennent Alpine avec Lighttpd. Compose les ajoute à l’image avec le site et ses assets locaux. Le build fonctionne sans accès réseau sur les machines amd64 et arm64.
+Après avoir téléchargé ou cloné tout le dépôt, le build ne nécessite plus Internet : les archives `lighttpd-rootfs-amd64.tar.gz` et `lighttpd-rootfs-arm64.tar.gz` incluses contiennent Alpine avec Lighttpd. Le Dockerfile les ajoute à l’image avec le site et ses assets locaux ; Compose désactive le réseau du build et les téléchargements de bases. Depuis la racine, lancez `docker compose up --build`. Cela fonctionne sur les machines amd64 et arm64. Pour construire sans lancer le site, lancez `docker build --network=none --pull=false -f Docker/Dockerfile -t obi-ndi-2026:local .`.
 
 Après le build, lancez `docker compose up --pull never` pour réutiliser l’image locale sans la reconstruire ni la télécharger. Pour intégrer des modifications du site, utilisez de nouveau `docker compose up --build`.
 

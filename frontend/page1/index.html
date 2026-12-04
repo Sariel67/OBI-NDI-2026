@@ -136,7 +136,7 @@
     <span class="btns"><span>_</span><span>□</span><span>×</span></span>
   </div>
   <div class="addr">
-    <input value="https://myspace.windows93.net/?id=1991" readonly>
+    <input value="https://myspace.linus93.net/?id=1991" readonly>
     <button>Go</button>
   </div>
 
@@ -209,10 +209,11 @@
         <div class="box">
           <div class="box-title">Profile Song</div>
           <div class="player">
-            <button id="play">▶</button>
-            <span>Nuit Polaire (darkwave mix).mod</span>
+            <button id="play" type="button" aria-label="Lire la musique">▶</button>
+            <span>Dark Polar - Mbkoff8</span>
             <div class="bar"><span id="prog"></span></div>
             <span id="time">0:00</span>
+            <audio id="song" src="../../musique/myspace.mp3" autoplay loop preload="auto"></audio>
           </div>
         </div>
 
@@ -282,19 +283,48 @@
     setTimeout(() => el.remove(), 1000);
   });
 
-  let playing = false, t = 0, timer;
-  const btn = document.getElementById("play"), prog = document.getElementById("prog"), time = document.getElementById("time");
-  btn.onclick = () => {
-    playing = !playing;
+  const audio = document.getElementById("song");
+  const btn = document.getElementById("play");
+  const prog = document.getElementById("prog");
+  const time = document.getElementById("time");
+  const setPlaying = playing => {
     btn.textContent = playing ? "❚❚" : "▶";
-    if (playing) {
-      timer = setInterval(() => {
-        t = (t + 1) % 180;
-        prog.style.width = (t / 180 * 100) + "%";
-        time.textContent = Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
-      }, 1000);
-    } else clearInterval(timer);
+    btn.setAttribute("aria-label", playing ? "Mettre la musique en pause" : "Lire la musique");
   };
+  const playAudio = () => {
+    audio.play().catch(error => {
+      if (error.name === "NotAllowedError") {
+        btn.title = "La lecture automatique est bloquée. Cliquez pour écouter.";
+        time.textContent = "Cliquez ▶";
+        return;
+      }
+      console.error("Impossible de lire la musique du profil.", error);
+      time.textContent = "Erreur audio";
+    });
+  };
+
+  btn.addEventListener("click", () => {
+    if (audio.paused) {
+      if (audio.ended) audio.currentTime = 0;
+      playAudio();
+    } else {
+      audio.pause();
+    }
+  });
+  audio.addEventListener("play", () => setPlaying(true));
+  audio.addEventListener("pause", () => setPlaying(false));
+  audio.addEventListener("timeupdate", () => {
+    const seconds = Math.floor(audio.currentTime);
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+      prog.style.width = `${audio.currentTime / audio.duration * 100}%`;
+    }
+    time.textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+  });
+  audio.addEventListener("error", () => {
+    console.error("Impossible de charger la musique du profil.", audio.error);
+    time.textContent = "Erreur audio";
+  });
+  playAudio();
 </script>
 <script>
 'use strict';
@@ -365,8 +395,9 @@
   };
   function measure() {
     platforms = [...document.querySelectorAll(PLATFORM_SEL)].map(el => ({ el, ...docRect(el) }));
+    const previousWords = new Map(words.map(word => [word.el, word]));
     words = [...document.querySelectorAll('.w')].map(el => {
-      const old = words.find?.(w => w.el === el);
+      const old = previousWords.get(el);
       if (old && old.el.classList.contains('kicked')) return old;
       return { el, ...docRect(el), until: old?.until ?? 0 };
     });
