@@ -10,9 +10,11 @@
 <script src="../js/common/transitions.js"></script>
 <script src="../js/common/music.js"></script>
 <script src="../js/common/guide.js" defer></script>
+<script src="../js/common/tux-platformer.js" defer></script>
+<script src="../js/common/tux-roam.js" defer></script>
 <script src="../js/pages/2024-ai-act.js" defer></script>
 </head>
-<body data-page="2024-ai-act" data-guide-corner>
+<body data-page="2024-ai-act" data-tux-roam>
 
 <header class="eu-head">
   <div class="stars" aria-hidden="true"></div>
@@ -25,10 +27,10 @@
 
 <main class="board">
   <section class="pyramid" id="pyramid" aria-label="Pyramide des risques">
-    <div class="tier t0" data-tier="0"><b>Risque inacceptable</b><span>Interdit</span><div class="slot"></div></div>
-    <div class="tier t1" data-tier="1"><b>Haut risque</b><span>Contrôles stricts avant la mise sur le marché</span><div class="slot"></div></div>
-    <div class="tier t2" data-tier="2"><b>Risque limité</b><span>Obligation de transparence : dire que c'est une IA</span><div class="slot"></div></div>
-    <div class="tier t3" data-tier="3"><b>Risque minimal</b><span>Libre</span><div class="slot"></div></div>
+    <div class="tier t0" data-tux-act data-tier="0"><b>Risque inacceptable</b><span>Interdit</span><div class="slot"></div></div>
+    <div class="tier t1" data-tux-act data-tier="1"><b>Haut risque</b><span>Contrôles stricts avant la mise sur le marché</span><div class="slot"></div></div>
+    <div class="tier t2" data-tux-act data-tier="2"><b>Risque limité</b><span>Obligation de transparence : dire que c'est une IA</span><div class="slot"></div></div>
+    <div class="tier t3" data-tux-act data-tier="3"><b>Risque minimal</b><span>Libre</span><div class="slot"></div></div>
   </section>
 
   <section class="deck-wrap">

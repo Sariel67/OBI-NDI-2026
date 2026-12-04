@@ -35,7 +35,8 @@ body.hot { animation: haze 2s ease-in-out infinite alternate; }
 #log p { margin: 2px 0; }
 #log p.err { color: #ff6e40; }
 .howto { text-align: center; color: #9fb7c7; }
-#tuxRun { position: fixed; bottom: 10px; left: -100px; width: 80px; height: 80px; z-index: 4; pointer-events: none; }
+#tuxRun { position: fixed; bottom: 10px; left: -100px; z-index: 4; font-size: 46px; pointer-events: none; transform: scaleX(-1); }
 .blackout { position: fixed; inset: 0; z-index: 50; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 20px; background: #000; color: #ddd; text-align: center; font: 18px/1.6 system-ui, sans-serif; animation: fadein 1.2s; }
 .blackout p { max-width: 640px; margin: 0; white-space: pre-line; }
 @keyframes fadein { from { opacity: 0; } }
+@media (max-width: 640px) { .racks { grid-template-columns: repeat(4, 1fr); } .rack { height: 96px; } .feed { height: 180px; } .hud h1 { font-size: 20px; } }

@@ -10,9 +10,11 @@
 <script src="../js/common/transitions.js"></script>
 <script src="../js/common/music.js"></script>
 <script src="../js/common/guide.js" defer></script>
+<script src="../js/common/tux-platformer.js" defer></script>
+<script src="../js/common/tux-roam.js" defer></script>
 <script src="../js/pages/2031-humanity.js" defer></script>
 </head>
-<body data-page="2031-humanity" data-guide-corner>
+<body data-page="2031-humanity" data-tux-roam>
 <div class="fiction-banner">🔮 Fiction · scénario imaginé</div>
 
 <header class="h2-head">
@@ -35,8 +37,7 @@
       <div><b>Ton profil</b><br><small>Humain · version 1.0</small></div>
     </div>
     <div class="tux-card" id="tuxCard" hidden>
-      <span class="tux-sprite cheer"></span>
-      <div class="cartel"><span id="tuxText"></span>
+      <div class="cartel"><b>Tux :</b> <span id="tuxText"></span>
         <button class="next-btn" id="next" hidden>▶ 2037</button>
       </div>
     </div>

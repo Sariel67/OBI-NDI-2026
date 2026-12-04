@@ -230,6 +230,9 @@
     heroSprite.className = 'tux-sprite cheer';
     await speak('Ces attaques et ces fuites de données ont convaincu l\'Europe : nos données personnelles méritent une vraie protection. Un an plus tard arrive… le <b>RGPD</b> !<br><button class="next-btn" id="toRgpd">▶ 2018 : le RGPD</button>', { wait: false, ms: 0 });
     $('toRgpd').addEventListener('click', e => Museum.go('2018-rgpd', 'zoom', { x: e.clientX, y: e.clientY }));
+    await sleep(1200);
+    hero.hidden = true;
+    window.TuxRoam?.start({ x: hx + HERO / 2 - 28, y: hy + HERO - 60 });
   }
   run();
 })();

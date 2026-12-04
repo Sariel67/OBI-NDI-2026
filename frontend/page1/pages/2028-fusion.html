@@ -10,9 +10,11 @@
 <script src="../js/common/transitions.js"></script>
 <script src="../js/common/music.js"></script>
 <script src="../js/common/guide.js" defer></script>
+<script src="../js/common/tux-platformer.js" defer></script>
+<script src="../js/common/tux-roam.js" defer></script>
 <script src="../js/pages/2028-fusion.js" defer></script>
 </head>
-<body data-page="2028-fusion" data-guide-corner>
+<body data-page="2028-fusion" data-tux-roam>
 <div class="fiction-banner">🔮 Fiction · scénario imaginé</div>
 
 <header class="holo-head">
@@ -38,8 +40,8 @@
 <div class="ticker"><span id="ticker">Négociations en cours · Les marchés retiennent leur souffle · Un manchot journaliste demande « et nous, on devient quoi ? » ·</span></div>
 
 <aside class="tux-reporter" id="reporter" hidden>
-  <span class="tux-sprite idle"></span>
-  <div class="cartel"><b>Tux, envoyé spécial :</b> <span id="reporterText"></span>
+  <span class="reporter-av" aria-hidden="true">🎙️</span>
+  <div class="cartel"><b>Notre envoyée spéciale :</b> <span id="reporterText"></span>
     <button class="next-btn" id="next" hidden>▶ 2031</button>
   </div>
 </aside>

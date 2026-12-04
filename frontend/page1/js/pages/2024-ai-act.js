@@ -22,7 +22,7 @@
   const placed = new Map();   // index de carte → étage
   const deck = $('deck');
   const order = CARDS.map((_, i) => i).sort(() => Math.random() - .5);
-  deck.innerHTML = order.map(i => `<button class="card" data-i="${i}"><span class="e">${CARDS[i][0]}</span>${CARDS[i][1]}</button>`).join('');
+  deck.innerHTML = order.map(i => `<button class="card" data-i="${i}" data-tux-act="pointer"><span class="e">${CARDS[i][0]}</span>${CARDS[i][1]}</button>`).join('');
   const updateLeft = () => {
     $('left').textContent = `(${CARDS.length - placed.size} restantes)`;
     $('check').disabled = placed.size < CARDS.length;

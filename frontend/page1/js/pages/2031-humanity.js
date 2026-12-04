@@ -84,6 +84,7 @@
     if (tuxShown) return;
     tuxShown = true;
     $('tuxCard').hidden = false;
+    Guide.say('Moi ? Toujours mascotte à plein temps ! 🐧', { duration: 4000 });
     const txt = 'Moi ? Toujours mascotte à plein temps ! Une IA peut écrire, compter et traduire… mais personne ne veut d\'un logo qui se dandine sans âme. Les métiers qui restent sont ceux qui touchent le réel et les humains. Bon… en 2037, ça monte encore d\'un cran.';
     let i = 0;
     const t = setInterval(() => {

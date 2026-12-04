@@ -57,7 +57,7 @@ function mine() {
       if (i === 3999) $('hash').textContent = h;
     }
     tuxFrame = (tuxFrame + 1) % 6;
-    $('tuxm').style.backgroundPosition = `${tuxFrame * 20}% 25%`;
+    $('tuxm').style.transform = `rotate(${tuxFrame % 2 ? -40 : 15}deg)`;
     $('stats').textContent = `Nonce : ${nonce.toLocaleString('fr-FR')} · Tux cherche un hash qui commence par ${zeros} zéros…`;
     requestAnimationFrame(chunk);
   };

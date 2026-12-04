@@ -18,6 +18,9 @@
     $('zzz').remove();
     $('tuxWake').classList.add('up');
     await sleep(900);
+    const r = $('tuxWake').getBoundingClientRect();
+    $('tuxWake').remove();
+    window.TuxRoam?.start({ x: r.left + r.width / 2 - 28, y: r.bottom - 60 });
     await type($('narr'), 'Du sable à perte de vue. 31 °C. Pas une goutte d\'eau. Tux non plus ne reconnaît rien…');
     await sleep(1000);
     $('phone').hidden = false;

@@ -39,25 +39,51 @@
   const tickClock = () => { const d = new Date(); $('clock').textContent = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
   tickClock(); setInterval(tickClock, 10000);
 
-  // ------------------------------------------------------- tuiles OpenStreetMap
-  const Z = 17;
-  function buildTiles() {
-    const n = 2 ** Z, rad = street.lat * Math.PI / 180;
-    const px = (street.lon + 180) / 360 * n * 256;
-    const py = (1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2 * n * 256;
-    const tx = Math.floor(px / 256), ty = Math.floor(py / 256), ox = px - tx * 256, oy = py - ty * 256;
-    const tiles = $('tiles');
-    for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) {
-      const img = new Image();
-      img.alt = '';
-      img.decoding = 'async';
-      img.src = `https://tile.openstreetmap.org/${Z}/${tx + i}/${ty + j}.png`;
-      img.style.left = (640 + i * 256 - ox) + 'px';
-      img.style.top = (640 + j * 256 - oy) + 'px';
-      tiles.appendChild(img);
+  // ------------------------------------------------------- carte dessinée
+  // Une carte stylisée façon jeu, dessinée dans un <canvas> : elle marche hors
+  // ligne. Le hasard est « graine » par le nom de la rue : même rue → même carte.
+  function buildMap() {
+    const S = 1280, c = document.createElement('canvas');
+    c.width = c.height = S;
+    const g = c.getContext('2d');
+    let seed = [...street.name].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7);
+    const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+    g.fillStyle = '#a3e6a6'; g.fillRect(0, 0, S, S);
+    // pâtés de maisons plus clairs
+    for (let i = 0; i < 40; i++) {
+      g.fillStyle = rnd() < .5 ? '#b9edb4' : '#c6f1bf';
+      g.fillRect(rnd() * S, rnd() * S, 80 + rnd() * 160, 60 + rnd() * 140);
     }
+    // parcs et eau
+    for (let i = 0; i < 7; i++) {
+      g.fillStyle = i < 5 ? '#6fd17f' : '#5cc4ea';
+      g.beginPath();
+      const r = 60 + rnd() * 150;
+      g.ellipse(rnd() * S, rnd() * S, r, r * (.45 + rnd() * .6), rnd() * Math.PI, 0, Math.PI * 2);
+      g.fill();
+    }
+    // les rues, orientées comme la vraie rue
+    g.save();
+    g.translate(S / 2, S / 2);
+    g.rotate(street.heading * Math.PI / 180);
+    const road = (x1, y1, x2, y2, w) => {
+      g.lineCap = 'round';
+      g.strokeStyle = '#64b77a'; g.lineWidth = w + 6; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+      g.strokeStyle = '#fbf6dc'; g.lineWidth = w; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+    };
+    for (let x = -1000 + rnd() * 80; x < 1000; x += 110 + rnd() * 120) { const j = (rnd() - .5) * 120; road(x, -1000, x + j, 1000, 10); }
+    for (let y = -1000 + rnd() * 80; y < 1000; y += 120 + rnd() * 140) { const j = (rnd() - .5) * 160; road(-1000, y, 1000, y + j, 10); }
+    road(-1000, 0, 1000, 0, 22);   // la rue où l'on se trouve
+    g.restore();
+    // quelques arrêts bleus, pour le décor
+    for (let i = 0; i < 6; i++) {
+      const x = 200 + rnd() * 880, y = 200 + rnd() * 880;
+      g.fillStyle = '#2f80ed'; g.beginPath(); g.arc(x, y, 9, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = '#fff'; g.lineWidth = 3; g.stroke();
+    }
+    $('tiles').appendChild(c);
   }
-  buildTiles();
+  buildMap();
 
   // la carte tourne doucement, comme quand on marche
   let rot = Math.random() * 360;
@@ -74,7 +100,8 @@
   const sv = $('sv'), arBg = enc.querySelector('.ar-bg');
   let svLoaded = false;
   function openEncounter() {
-    if (!svLoaded) {
+    if (!navigator.onLine && !arBg.classList.contains('drawn')) $('arToggle').click();   // hors ligne : décor dessiné
+    if (!svLoaded && navigator.onLine) {
       svLoaded = true;
       sv.src = `https://maps.google.com/maps?layer=c&cbll=${street.lat},${street.lon}&cbp=11,${street.heading},0,0,5&output=svembed`;
     }

@@ -20,7 +20,7 @@
   const grid = $('grid');
   grid.innerHTML = TASKS.map((t, i) =>
     `<button class="task ${t[2] === 'locked' ? 'locked' : ''}" data-i="${i}"><span class="e">${t[0]}</span>${t[1]}</button>`).join('');
-  const PEOPLE = ['🧍', '🧍‍♀️', '🧍‍♂️', '🐧', '🧍‍♀️', '🧍', '🧍‍♂️', '🧍‍♀️', '🐧', '🧍', '🧍‍♂️', '🧍‍♀️', '🧍'];
+  const PEOPLE = ['🧍', '🧍‍♀️', '🧍‍♂️', '👩‍🦱', '🧍‍♀️', '🧍', '🧍‍♂️', '🧍‍♀️', '👨‍🦳', '🧍', '🧍‍♂️', '🧍‍♀️', '🧍'];
   $('crowd').innerHTML = PEOPLE.map(p => `<span style="animation-delay:${Math.random()}s">${p}</span>`).join('');
 
   const cap = t => { $('caption').textContent = t; };
@@ -41,8 +41,8 @@
   }
   const cheer = ms => {
     $('crowd').classList.add('cheer');
-    tux.className = 'tux-sprite cheer';
-    setTimeout(() => { $('crowd').classList.remove('cheer'); tux.className = 'tux-sprite idle'; }, ms);
+    tux.classList.add('cheer');
+    setTimeout(() => { $('crowd').classList.remove('cheer'); tux.classList.remove('cheer'); }, ms);
   };
 
   grid.addEventListener('click', e => {

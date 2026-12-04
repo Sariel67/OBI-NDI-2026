@@ -1,5 +1,5 @@
   * { box-sizing: border-box; }
-  :root { --sprite: url("../../assets/img/tux-sprite.png"); }
+  :root { --sprite: url("../../assets/img/tux-sprite.webp"); }
   body { margin: 0; background: #5b5f66; font-family: Tahoma, Verdana, sans-serif; color: #111; }
 
   /* ---------- fenêtre de lecteur PDF façon 2008 ---------- */
@@ -55,7 +55,8 @@
   .hash { font: 12px/1.4 monospace; word-break: break-all; background: #111; color: #9f9; padding: 6px 8px; margin-top: 8px; border-radius: 3px; min-height: 2.8em; }
   .hash .z { color: #ffb74a; font-weight: bold; }
   .stats { margin-top: 6px; color: #444; }
-  .tux-miner { width: 48px; height: 48px; image-rendering: pixelated; background: var(--sprite) no-repeat 0 0 / 600% 500%; }
+  .tux-miner { width: 48px; height: 48px; display: grid; place-items: center; font-size: 30px; transform-origin: 70% 70%; }
+  .tux-miner::before { content: "⛏️"; }
 
   /* mini-chaîne */
   .chain { display: flex; gap: 6px; align-items: stretch; flex-wrap: wrap; margin-top: 8px; }

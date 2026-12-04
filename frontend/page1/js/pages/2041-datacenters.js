@@ -8,7 +8,7 @@
   const $ = id => document.getElementById(id);
   const N = 24;
   const racks = $('racks');
-  racks.innerHTML = Array.from({ length: N }, (_, i) => `<div class="rack" data-i="${i}"><span class="t"></span></div>`).join('');
+  racks.innerHTML = Array.from({ length: N }, (_, i) => `<div class="rack" data-i="${i}" data-tux-act data-tux-platform><span class="t"></span></div>`).join('');
   const els = [...racks.children];
   const heat = els.map(() => 40 + Math.random() * 15);   // température de chaque baie
   const off = els.map(() => false);
@@ -80,7 +80,7 @@
   setTimeout(() => {
     const t = $('tuxRun');
     t.animate([{ left: '-100px' }, { left: 'calc(100% + 100px)' }], { duration: 5000, easing: 'linear' });
-    Guide.say('J\'ai apporté un ventilateur ! …Ah. Il est branché sur le serveur.', { duration: 4000 });
+    Guide.say('Le technicien a apporté un ventilateur ! …Ah. Il est branché sur le serveur.', { duration: 4000 });
   }, 9000);
 
   function end() {
